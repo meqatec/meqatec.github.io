@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEQATEC | Environment · v37</title>
+<style>
+:root{
+  --navy:#102b46; --navy2:#173f5b; --teal:#1c7890; --cyan:#dff1f4;
+  --ink:#1d3042; --muted:#6b7d8d; --line:#dce5eb; --bg:#f3f6f8;
+  --white:#fff; --green:#16794b; --green-bg:#e8f5ee; --red:#b33b3b;
+  --shadow:0 12px 32px rgba(16,43,70,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:linear-gradient(180deg,var(--navy),#0b2035);color:#eaf3f8;padding:28px 18px;display:flex;flex-direction:column}
+.brand{font-weight:800;font-size:22px;letter-spacing:.08em;padding:4px 10px}
+.brand span{display:block;font-size:10px;letter-spacing:.2em;color:#9fc6d4;margin-top:5px;font-weight:600}
+.nav-label{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#8da8ba;margin:36px 10px 10px}
+.nav-item{padding:12px 13px;border-radius:9px;color:#c8d8e2;font-size:13px;margin:3px 0}
+.nav-item.active{background:rgba(90,183,201,.17);color:#fff;border:1px solid rgba(134,213,226,.2)}
+.side-foot{margin-top:auto;color:#91aabd;font-size:11px;line-height:1.6;padding:15px 10px}
+main{padding:34px clamp(20px,4vw,58px);max-width:1600px;width:100%;margin:auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}
+.eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:30px;line-height:1.15;margin:8px 0;color:var(--navy);letter-spacing:-.03em}
+.subtitle{color:var(--muted);font-size:14px;max-width:750px;line-height:1.6}
+.status{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:white;padding:9px 13px;border-radius:30px;color:#526777;font-size:11px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:#c18b32}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.panel h2{font-size:16px;color:var(--navy);margin:0 0 6px}
+.panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}
+.step{font-size:10px;font-weight:800;color:var(--teal);background:#e9f5f7;border-radius:6px;padding:6px 8px;white-space:nowrap}
+.dropzone{border:1.5px dashed #9bb7c5;border-radius:13px;background:#f8fbfc;padding:36px 20px;text-align:center;transition:.2s;cursor:pointer}
+.dropzone.drag{background:#eaf6f8;border-color:var(--teal);transform:translateY(-1px)}
+.upload-icon{width:46px;height:46px;margin:0 auto 13px;border-radius:13px;background:#e3f1f4;color:var(--teal);display:grid;place-items:center;font-size:23px}
+.dropzone strong{display:block;font-size:15px;color:var(--navy);margin-bottom:6px}
+.dropzone span{font-size:12px;color:var(--muted)}
+.browse{display:inline-block;margin-top:17px;background:var(--navy2);color:#fff;padding:10px 17px;border-radius:8px;font-size:12px;font-weight:700}
+.form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;flex-wrap:wrap}
+.form-row label{font-size:11px;color:var(--muted)}
+select,.text-input{border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:9px 11px;font:inherit;font-size:12px}
+.btn{border:0;border-radius:8px;padding:10px 15px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-primary{background:var(--navy2);color:white}
+.btn-light{background:#edf3f6;color:var(--navy2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+.alert{padding:12px 14px;border-radius:9px;font-size:12px;line-height:1.5;margin-top:14px}
+.alert.error{background:#fff0f0;color:var(--red);border:1px solid #f2d0d0}
+.alert.success{background:var(--green-bg);color:var(--green);border:1px solid #cce8d8}
+.alert.info{background:#eef6fa;color:#315e78;border:1px solid #d4e7f0}
+.fileline{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 15px;background:#f7fafb;border:1px solid var(--line);border-radius:10px;margin-top:15px}
+.filemeta{min-width:0}.filename{font-size:12px;font-weight:700;color:var(--navy);overflow-wrap:anywhere}.filesub{font-size:10px;color:var(--muted);margin-top:4px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.metric{background:#f8fafb;border:1px solid var(--line);border-radius:11px;padding:15px}
+.metric .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.metric .value{font-size:23px;font-weight:800;color:var(--navy);margin-top:7px}
+.metric .hint{font-size:10px;color:var(--muted);margin-top:3px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:430px}
+table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap}
+th{background:#eaf1f5;color:#27475e;text-align:left;position:sticky;top:0;z-index:1;font-weight:800}
+th,td{padding:10px 12px;border-bottom:1px solid #e7edf1;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+tr:nth-child(even) td{background:#fbfcfd}
+.empty{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+
+.report-box{white-space:pre-wrap;overflow:auto;max-height:520px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfd;color:var(--ink);font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+.module-table td:first-child{font-weight:800;color:var(--navy)}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:13px;margin-top:16px}
+.module-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:9px}
+.module-card h3{margin:0;color:var(--navy);font-size:14px}
+.module-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.5;flex:1}
+.module-card .module-state{font-size:10px;color:var(--teal);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.module-config{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:12px;background:#f8fbfc}
+.module-config h3{margin:0 0 6px;color:var(--navy);font-size:15px}
+.module-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.module-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#536879}
+.module-form input,.module-form select{width:100%;padding:10px;border:1px solid #cbd8e0;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.module-form .checkline{flex-direction:row;align-items:center;gap:8px;padding-top:20px}
+.module-form .checkline input{width:auto}
+.module-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.wizard-question{display:block;font-size:15px;font-weight:800;color:var(--navy);margin:12px 0}.module-config-question{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:12px}.graphbuild-figure{margin:18px 0;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:center}.graphbuild-image{display:block;max-width:100%;height:auto;max-height:780px;object-fit:contain;margin:0 auto}.graphbuild-figure figcaption{margin-top:10px;color:var(--muted);font-size:13px}.wizard-checklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;padding:10px;border:1px solid var(--line);border-radius:8px}.table-caption{font-weight:800;color:var(--navy);margin:10px 0}
+.module-result{margin-top:16px}
+.module-result img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+
+.table-caption{font-size:11px;color:var(--muted);margin:0 0 9px}
+
+.section-title{font-size:14px;color:var(--navy);font-weight:800;margin:22px 0 12px}
+.type-pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#edf3f6;color:#496273;font-size:10px}
+.footer-note{font-size:10px;color:#81909c;line-height:1.6;margin-top:16px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:14px 18px}.nav-label,.nav-item,.side-foot{display:none}.brand span{display:inline;margin-left:8px}.metrics{grid-template-columns:repeat(2,1fr)}main{padding:24px 16px}}
+@media(max-width:520px){.topline{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.panel{padding:17px}.fileline{align-items:flex-start;flex-direction:column}}
+
+.mapping-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--navy)}
+.mapping-field select{padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:0}
+.mapping-variable-list{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.mapping-variable-list label{font-size:11px;font-weight:500;background:#f5f8fa;border:1px solid var(--line);padding:7px 9px;border-radius:7px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">MEQATEC<span>ENVIRONMENTAL SCIENCE PLATFORM</span></div>
+    <div class="nav-label">Workspace</div>
+    <div class="nav-item active" data-nav="upload">01 &nbsp; Dataset upload</div>
+    <div class="nav-item" data-nav="preparation">02 &nbsp; Dataset preparation</div>
+    <div class="nav-item" data-nav="stadv">03 &nbsp; Assessment STADV</div>
+    <div class="nav-item" data-nav="modules">04 &nbsp; MEQATEC modules</div>
+    <div class="side-foot">MEQATEC · Scientific Data Platform<br>STADV test interface</div>
+  </aside>
+
+  <main>
+    <div class="topline">
+      <div>
+        <div class="eyebrow">Environmental workspace / Data intake</div>
+        <h1>Data intake</h1>
+        <div class="subtitle">Carga tu dataset. MEQATEC lo enviará al backend privado para ejecutar STADV y habilitar las API de los módulos Environment. Las recomendaciones orientan la selección; cada ejecución requiere tu autorización.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <label for="languageSelect" style="font-size:11px;font-weight:700;color:#536879">Language</label>
+        <select id="languageSelect" aria-label="Language"><option value="en" selected>English</option><option value="es">Español</option></select>
+        <div class="status"><span id="statusDot" class="dot"></span><span id="statusText">Waiting for dataset</span></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>01 · Workspace de datasets</h2><p>Añade múltiples archivos. Cada dataset se conserva por separado y puede seleccionarse como fuente de análisis o como segundo dataset de INTEGRATION.</p></div>
+        <span class="step">FLUJO AUTOMÁTICO</span>
+      </div>
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose file">
+        <div class="upload-icon">↑</div>
+        <strong>Arrastra uno o varios datasets aquí</strong>
+        <span>o selecciona un archivo desde tu equipo</span><br>
+        <span class="browse">Añadir dataset(s)</span>
+        <input id="fileInput" type="file" accept=".csv,.tsv,.xlsx,.xls,.ods,.json,.txt" multiple hidden>
+      </div>
+      <div class="form-row">
+        <label>Formatos admitidos: CSV, TSV, TXT delimitado, XLSX, XLS, ODS y JSON. Puedes cargar varios archivos a la vez.</label>
+        <label>Procesamiento científico en backend privado</label>
+      </div>
+      <div id="message" class="hidden"></div>
+      <div id="fileInfo" class="fileline hidden">
+        <div class="filemeta"><div id="fileName" class="filename"></div><div id="fileSub" class="filesub"></div></div>
+        <button id="clearBtn" class="btn btn-light">Quitar todos</button>
+      </div>
+      <div id="datasetManager" class="form-row hidden" style="padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fbfc">
+        <label for="datasetSelect"><strong>Dataset activo / Active dataset</strong></label>
+        <select id="datasetSelect" style="min-width:260px;max-width:100%"></select>
+        <button id="removeDatasetBtn" class="btn btn-light" type="button">Quitar seleccionado</button>
+        <span id="datasetCount" class="footer-note"></span>
+      </div>
+      <div id="workspaceDownloads" class="form-row hidden" style="padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff">
+        <strong>Dataset Workspace · resultados persistentes</strong>
+        <span id="workspaceMeta" class="footer-note"></span>
+        <div class="module-actions">
+          <button class="btn btn-light" data-download-format="csv" type="button">Descargar CSV</button>
+          <button class="btn btn-light" data-download-format="xlsx" type="button">Descargar Excel</button>
+          <button class="btn btn-light" data-download-format="json" type="button">Descargar JSON</button>
+        </div>
+      </div>
+      <div id="sheetRow" class="form-row hidden">
+        <label for="sheetSelect">Hoja del archivo Excel</label>
+        <select id="sheetSelect"></select>
+      </div>
+      <div id="delimiterRow" class="form-row hidden">
+        <label for="delimiterSelect">Separador CSV/TXT</label>
+        <select id="delimiterSelect">
+          <option value="auto">Detección automática</option>
+          <option value=",">Coma (,)</option>
+          <option value=";">Punto y coma (;)</option>
+          <option value="&#9;">Tabulación</option>
+          <option value="|">Barra vertical (|)</option>
+        </select>
+        <button id="parseBtn" class="btn btn-primary">Aplicar separador</button>
+      </div>
+    </section>
+
+
+    <section id="mappingPanel" class="panel hidden">
+      <div class="panel-head"><div><h2>02 · Environmental format mapping</h2><p>Map the source columns to the MEQATEC standard structure. The source file remains unchanged.</p></div><span class="step">PANDAS STANDARDIZATION</span></div>
+      <div class="alert info">Required order: <strong>time, station, latitude, longitude</strong>, followed by environmental variables. Variable names are converted to lowercase; original scientific labels are retained in the mapping report.</div>
+      <div id="mappingFields" class="form-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"></div>
+      <div id="mappingMessage" class="footer-note">Select the four required source columns. All remaining columns are treated as environmental variables unless excluded.</div>
+      <div class="module-actions"><button id="applyMappingBtn" class="btn btn-primary" type="button">Standardize dataset</button></div>
+    </section>
+
+    <section id="previewPanel" class="panel hidden">
+      <div class="panel-head">
+        <div><h2>02 · Preview del dataset activo y validación de lectura</h2><p>Comprueba que las columnas, filas y valores se hayan interpretado correctamente.</p></div>
+        <span class="step">LECTURA COMPLETADA</span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="label">Observaciones</div><div id="rowMetric" class="value">—</div><div class="hint">Filas de datos</div></div>
+        <div class="metric"><div class="label">Variables</div><div id="colMetric" class="value">—</div><div class="hint">Columnas detectadas</div></div>
+        <div class="metric"><div class="label">Celdas ausentes</div><div id="missingMetric" class="value">—</div><div class="hint">En columnas con datos</div></div>
+        <div class="metric"><div class="label">Filas duplicadas</div><div id="duplicateMetric" class="value">—</div><div class="hint">Duplicados exactos</div></div>
+      </div>
+      <div id="structuralAlerts" class="alert info hidden"></div>
+      <div class="section-title">Primeras 15 filas</div>
+      <div id="tableWrap" class="table-wrap"></div>
+      <div class="section-title">Estructura de variables</div>
+      <div id="schemaWrap" class="table-wrap"></div>
+      <div class="footer-note">La inspección inicial no modifica el archivo original. La conversión estructural a pandas ocurre en el backend; no se imputan valores, no se eliminan duplicados ni se normalizan variables automáticamente.</div>
+    </section>
+
+
+    <section id="preparationPanel" class="panel hidden">
+      <div class="panel-head">
+        <div><h2>02 · Dataset preparation for MEQATEC</h2><p>Inspección de naturaleza de datos y propuesta de conversiones. Nada se modifica hasta que autorices la preparación.</p></div>
+        <span id="preparationBadge" class="step">INSPECTION</span>
+      </div>
+      <div id="preparationMessage" class="alert info">Inspeccionando estructura y tipos de datos…</div>
+      <div class="form-row" style="margin:12px 0">
+        <label for="dateOrderSelect"><strong>Interpretación de fechas numéricas ambiguas</strong>
+          <select id="dateOrderSelect">
+            <option value="false">Mes / día / año (month-first)</option>
+            <option value="true">Día / mes / año (day-first)</option>
+          </select>
+          <span class="footer-note">Las fechas ISO y con nombres de meses se interpretan según su propio formato. Esta opción se aplica a fechas numéricas ambiguas.</span>
+        </label>
+      </div>
+      <div class="section-title">Naturaleza de las columnas y acciones propuestas</div>
+      <div id="preparationTable" class="table-wrap"><div class="empty">Esperando inspección.</div></div>
+      <div id="preparationSummary" class="alert info">El dataset original permanece intacto.</div>
+      <div class="module-actions">
+        <button id="applyPreparationBtn" class="btn btn-primary" type="button" disabled>Prepare dataset for MEQATEC</button>
+        <button id="reinspectPreparationBtn" class="btn btn-light" type="button">Reinspect dataset</button>
+      </div>
+      <div id="preparationResult" class="module-result hidden"></div>
+    </section>
+
+    <section id="stadvPanel" class="panel hidden">
+      <div class="panel-head">
+        <div><h2>03 · Assessment STADV</h2><p>Diagnóstico integral ejecutado automáticamente sobre el dataset cargado.</p></div>
+        <span id="stadvBadge" class="step">PENDING</span>
+      </div>
+      <div id="stadvMessage" class="alert info">La evaluación se iniciará después de completar la lectura del archivo.</div>
+      <div class="section-title">Conversión e inspección del DataFrame (pandas)</div>
+      <div id="pandasProfile" class="table-wrap"><div class="empty">Esperando confirmación de conversión en el backend.</div></div>
+      <div class="section-title">Diagnóstico de continuidad temporal</div>
+      <div id="temporalFindings" class="table-wrap"><div class="empty">Sin diagnóstico temporal disponible.</div></div>
+    </section>
+
+    <section id="modulesPanel" class="panel hidden">
+      <div class="panel-head">
+        <div><h2>04 · MEQATEC modules</h2><p>Open the module you need. Its API will request the required parameters step by step before execution.</p></div>
+        <span id="modulesBadge" class="step">PENDING</span>
+      </div>
+      <div id="modulesMessage" class="alert info">Modules will be available after a dataset is uploaded.</div>
+      <div id="moduleCards" class="module-grid"><div class="empty">Modules will be enabled after a dataset is uploaded.</div></div>
+      <div id="moduleConfig" class="module-config hidden"></div>
+      <div id="moduleExecutionResult" class="module-result hidden"></div>
+    </section>
+    <section class="panel" id="engineStatusPanel">
+      <div class="panel-head">
+        <div>
+          <h2>MEQATEC Engine</h2>
+          <p>El motor científico se ejecuta exclusivamente en el backend privado de MEQATEC.</p>
+        </div>
+        <span class="step">PRIVATE ENGINE</span>
+      </div>
+      <div class="alert info">
+        La wheel de MEQATEC no se distribuye desde esta interfaz ni se descarga desde el navegador.
+        Su instalación y ejecución corresponden al entorno Python protegido del servidor.
+      </div>
+    </section>
+    <div class="footer-note">MEQATEC Environment · Persistent Dataset Workspace → inspect → prepare → STADV → select any saved dataset for module execution.</div>
+  </main>
+</div>
+
+<!-- SheetJS se utiliza únicamente para leer archivos Excel en el navegador. -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const input = $("fileInput"), drop = $("dropzone");
+  const API_BASE_URL = () => (window.MEQATEC_API_URL || "http://127.0.0.1:8000").replace(/\/$/,"");
+  async function apiRequest(path, options={}) {
+    const response = await fetch(`${API_BASE_URL()}${path}`, options);
+    const payload = await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(payload.detail || `Backend error (${response.status})`);
+    return payload;
+  }
+  let currentFile = null, workbook = null, rawText = null;
+  const datasetRegistry = new Map();
+  let activeDatasetId = null;
+  let datasetSequence = 0;
+
+  function showMessage(text, kind="info") {
+    const box = $("message");
+    box.className = `alert ${kind}`;
+    box.textContent = text;
+    box.classList.remove("hidden");
+  }
+  function clearMessage(){ $("message").classList.add("hidden"); }
+  function formatBytes(bytes){
+    if(bytes < 1024) return `${bytes} B`;
+    if(bytes < 1024*1024) return `${(bytes/1024).toFixed(1)} KB`;
+    return `${(bytes/1024/1024).toFixed(2)} MB`;
+  }
+  function reset(){
+    currentFile=null; workbook=null; rawText=null; input.value="";
+    datasetRegistry.clear(); activeDatasetId=null;
+    $("fileInfo").classList.add("hidden");
+    $("datasetManager").classList.add("hidden");
+    $("mappingPanel").classList.add("hidden");
+    $("previewPanel").classList.add("hidden");
+    $("preparationPanel").classList.add("hidden");
+    $("stadvPanel").classList.add("hidden");
+    $("modulesPanel").classList.add("hidden");
+    latestParsed=null; latestStadv=null;
+    setStatus("Waiting for dataset");
+    $("sheetRow").classList.add("hidden");
+    $("delimiterRow").classList.add("hidden");
+    clearMessage();
+  }
+  function refreshDatasetManager(){
+    const select=$("datasetSelect");
+    select.innerHTML=[...datasetRegistry.values()].map(item=>{
+      const parsed=item.preparedParsed||item.standardizedParsed||item.parsed;
+      const kind=item.workspaceMeta?.kind||item.kind||"original";
+      return `<option value="${item.id}" ${item.id===activeDatasetId?"selected":""}>[${escapeHtml(kind)}] ${escapeHtml(item.file.name)} · ${parsed.data.length.toLocaleString("es-CL")} × ${parsed.headers.length}</option>`;
+    }).join("");
+    $("datasetCount").textContent=`${datasetRegistry.size} dataset(s) persistidos en el backend.`;
+    $("datasetManager").classList.toggle("hidden",datasetRegistry.size===0);
+    const active=datasetRegistry.get(activeDatasetId);
+    $("workspaceDownloads").classList.toggle("hidden",!active?.workspaceMeta?.id);
+    if(active?.workspaceMeta){
+      const m=active.workspaceMeta;
+      $("workspaceMeta").textContent=`${m.name} · ${m.shape?.[0]??0} filas × ${m.shape?.[1]??0} columnas · ${m.module||m.kind} · ${m.created_at||""}`;
+    }
+  }
+  function activateDataset(id){
+    const item=datasetRegistry.get(id); if(!item) return;
+    activeDatasetId=id; currentFile=item.file; workbook=item.workbook||null; rawText=item.rawText||null;
+    latestParsed=item.preparedParsed || item.parsed; latestStadv=null; latestPreparationInspection=null;
+    setFileInfo(item.file); refreshDatasetManager();
+    if(item.workbook && item.workbook.SheetNames.length>1){
+      $("sheetSelect").innerHTML=item.workbook.SheetNames.map((name,i)=>`<option value="${i}" ${i===(item.sheetIndex||0)?"selected":""}>${escapeHtml(name)}</option>`).join("");
+      $("sheetRow").classList.remove("hidden");
+    } else $("sheetRow").classList.add("hidden");
+    $("delimiterRow").classList.toggle("hidden",!item.rawText);
+    if(item.rawText){
+      const sep=detectDelimiter(item.rawText);
+      $("delimiterSelect").value=sep;
+    }
+    if(item.standardizedParsed || item.preparedParsed || (item.workspaceMeta && item.workspaceMeta.kind!=="original")){
+      latestParsed=item.preparedParsed||item.standardizedParsed||item.parsed;
+      const datasetKind=String(item.workspaceMeta?.kind||item.kind||"").toLowerCase();
+      const requiresFreshStadv=
+        datasetKind==="prepared" ||
+        datasetKind==="mix_imputed" ||
+        datasetKind==="gridbuild";
+      renderData(latestParsed,requiresFreshStadv);
+      $("mappingPanel").classList.add("hidden");
+    } else renderDatasetMapping(item);
+    showMessage(`Dataset active: ${item.file.name}. Source table detected; confirm its MEQATEC column mapping.`,"success");
+  }
+  function isMetadataColumn(name, values){
+    const token=headerToken(name);
+    const metadataTerms=["time","date","datetime","timestamp","fecha","localidad","locality","location","region","zona","zone","year","ano","mes","month","day","estacion","station","site","sitio","codigo","code","id","depth","profundidad","latitude","longitude","latitud","longitud"];
+    if(metadataTerms.some(term=>token===term || token.startsWith(term+"_"))) return true;
+    const valid=values.filter(v=>!isMissing(v));
+    if(!valid.length) return true;
+    const numeric=valid.filter(v=>numericStyle(v)!==null).length/valid.length;
+    const date=valid.filter(v=>parseDateCandidate(v)!==null).length/valid.length;
+    return numeric<0.65 && date<0.65;
+  }
+
+  function renderDatasetMapping(item){
+    const panel=$("mappingPanel");
+    const fields=$("mappingFields");
+    const headers=item.parsed.headers||[];
+    const lower=headers.map(h=>headerToken(h));
+    const guesses={
+      time:["time","date","datetime","fecha","fecha_muestreo","timestamp"],
+      station:["station","station_id","station_name","estacion","codigo_estacion","id_estacion","sitio"],
+      latitude:["latitude","lat","latitud"],
+      longitude:["longitude","lon","longitud"]
+    };
+    const labels={
+      time:"Time column (required)",
+      station:"Station / series column (required)",
+      latitude:"Latitude column (optional; never inferred from locality)",
+      longitude:"Longitude column (optional; never inferred from locality)"
+    };
+    const roles=["time","station","latitude","longitude"];
+    fields.innerHTML=roles.map(role=>{
+      const index=guesses[role].map(x=>lower.indexOf(x)).find(i=>i>=0);
+      const current=item.mapping?.[role]??(index!==undefined?headers[index]:"");
+      const optional=["latitude","longitude"].includes(role);
+      return `<label class="mapping-field">${labels[role]}<select data-map-role="${role}"><option value="">${optional?"Not available / no mapping":"Select source column"}</option>${headers.map(h=>`<option value="${escapeHtml(h)}" ${h===current?"selected":""}>${escapeHtml(h)}</option>`).join("")}</select></label>`;
+    }).join("")+
+    `<div class="mapping-variable-list"><strong style="width:100%">Environmental measurements · selected automatically only when numeric-like</strong>${
+      headers.map(h=>{
+        const values=item.parsed.data.map(row=>row?.[h]);
+        const excluded=isMetadataColumn(h,values);
+        const numeric=values.filter(v=>!isMissing(v)).filter(v=>numericStyle(v)!==null).length;
+        const nonmissing=values.filter(v=>!isMissing(v)).length;
+        const isMeasurement=!excluded && nonmissing>0 && numeric/nonmissing>=0.65;
+        return `<label><input type="checkbox" data-map-variable="${escapeHtml(h)}" ${item.variableColumns?item.variableColumns.includes(h):(isMeasurement?"checked":"")}> ${escapeHtml(h)}</label>`;
+      }).join("")
+    }</div>
+    <div class="mapping-variable-list"><strong style="width:100%">Metadata · preserved separately from environmental measurements</strong>${
+      headers.map(h=>{
+        const values=item.parsed.data.map(row=>row?.[h]);
+        const excluded=isMetadataColumn(h,values);
+        const hasValues=values.some(v=>!isMissing(v));
+        const isSelected=item.metadataColumns?item.metadataColumns.includes(h):(excluded&&hasValues);
+        return `<label><input type="checkbox" data-map-metadata="${escapeHtml(h)}" ${isSelected?"checked":""}> ${escapeHtml(h)}</label>`;
+      }).join("")
+    }</div>`;
+    panel.classList.remove("hidden");
+    $("previewPanel").classList.add("hidden");
+    $("preparationPanel").classList.add("hidden");
+    $("stadvPanel").classList.add("hidden");
+    $("modulesPanel").classList.add("hidden");
+    $("mappingMessage").textContent=`Detected ${headers.length} source columns and ${item.parsed.data.length} records. Time and station are required; coordinates and metadata are optional. Review measurement and metadata selections.`;
+    $("applyMappingBtn").disabled=false;
+  }
+
+  async function applyDatasetMapping(){
+    const item=datasetRegistry.get(activeDatasetId); if(!item) return;
+    const sourceId=item.id;
+    const mapping={};
+    document.querySelectorAll("[data-map-role]").forEach(el=>mapping[el.dataset.mapRole]=el.value);
+    const variableColumns=[...document.querySelectorAll("[data-map-variable]:checked")].map(el=>el.dataset.mapVariable);
+    const metadataColumns=[...document.querySelectorAll("[data-map-metadata]:checked")].map(el=>el.dataset.mapMetadata);
+    if(!mapping.time||!mapping.station){showMessage("Map the time and station columns. Coordinates are optional.","error");return;}
+    if(new Set(Object.values(mapping).filter(Boolean)).size!==Object.values(mapping).filter(Boolean).length){showMessage("Each mapped field must use a different source column.","error");return;}
+    const button=$("applyMappingBtn"); button.disabled=true; button.textContent="Standardizing…";
+    try{
+      const result=await apiRequest("/api/dataset/standardize",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          headers:item.parsed.headers,rows:item.parsed.data,mapping,
+          variable_columns:variableColumns,metadata_columns:metadataColumns
+        })
+      });
+      const standardized={headers:result.headers,data:result.rows,headerIssues:[],blankRows:0};
+      item.mapping=mapping; item.variableColumns=variableColumns; item.metadataColumns=metadataColumns;
+      item.standardizationReport=result.report;
+      const saved=await saveWorkspaceDataset(
+        `Standardized_${item.file.name}` ,standardized,"standardized",sourceId,
+        result.dtypes||{}, {module:"STANDARDIZATION",mapping,variable_columns:variableColumns,metadata_columns:metadataColumns}
+      );
+      const newId=addWorkspaceItem(saved,standardized,{name:saved.name,type:"workspace",size:0},{standardizedParsed:standardized,preparationReport:{dtypes:result.dtypes||{}}});
+      activateDataset(newId);
+      const coords=result.report.coordinate_status||{};
+      const note=`Standardized dataset saved. ${result.report.shape[0]} rows × ${result.report.shape[1]} columns. Latitude: ${coords.latitude?.available?"available":"not present"}; longitude: ${coords.longitude?.available?"available":"not present"}. Metadata preserved: ${Object.keys(result.report.metadata_mapping||{}).join(", ")||"none"}. No rows removed.`;
+      showMessage(note,"success");
+    }catch(err){showMessage(`Dataset standardization error: ${err.message}`,"error");}
+    finally{button.disabled=false;button.textContent="Standardize dataset";}
+  }
+
+  async function saveWorkspaceDataset(name, parsed, kind, sourceId=null, dtypes={}, parameters={}) {
+    const saved=await apiRequest("/api/workspace/datasets",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        name,kind,headers:parsed.headers,rows:parsed.data,dtypes,
+        source_dataset_id:sourceId,source_filename:name,module:parameters.module||null,parameters
+      })
+    });
+    return saved.dataset;
+  }
+  function addWorkspaceItem(meta, parsed, file, extra={}) {
+    const id=meta.id;
+    const item={
+      id,file:{name:file?.name||meta.name,size:file?.size||0,type:file?.type||"workspace"},
+      parsed,originalParsed:parsed,workspaceMeta:meta,kind:meta.kind,
+      workbook:extra.workbook||null,rawText:extra.rawText||null,sheetIndex:extra.sheetIndex||0,
+      ...extra
+    };
+    datasetRegistry.set(id,item);
+    activeDatasetId=id;
+    latestParsed=parsed;
+    refreshDatasetManager();
+    return id;
+  }
+  async function registerDataset(file, parsed, metadata={}) {
+    const saved=await saveWorkspaceDataset(file.name,parsed,"original",null,{}, {file_type:file.type||""});
+    const id=addWorkspaceItem(saved,parsed,file,metadata);
+    return id;
+  }
+  async function loadWorkspaceCatalog(){
+    try{
+      const catalog=await apiRequest("/api/workspace/datasets");
+      for(const meta of (catalog.datasets||[]).slice().reverse()){
+        if(datasetRegistry.has(meta.id)) continue;
+        const detail=await apiRequest(`/api/workspace/datasets/${meta.id}`);
+        const parsed={headers:detail.headers||meta.headers||[],data:detail.rows||[],headerIssues:[],blankRows:0};
+        const item={id:meta.id,file:{name:meta.name,size:0,type:"workspace"},parsed,originalParsed:parsed,workspaceMeta:meta,kind:meta.kind};
+        if(meta.kind==="prepared") item.preparedParsed=parsed;
+        if(meta.kind==="standardized") item.standardizedParsed=parsed;
+        item.preparationReport={dtypes:detail.dtypes||{}};
+        datasetRegistry.set(meta.id,item);
+      }
+      if(!activeDatasetId && datasetRegistry.size){
+        const first=[...datasetRegistry.keys()].at(-1);
+        activateDataset(first);
+      } else refreshDatasetManager();
+    }catch(err){
+      console.warn("No se pudo recuperar Dataset Workspace:",err.message);
+    }
+  }
+  function countUnquoted(line, separator){
+    let quoted=false, count=0;
+    for(let i=0;i<line.length;i++){
+      const ch=line[i];
+      if(ch==='"'){
+        if(quoted && line[i+1]==='"'){i++;}
+        else quoted=!quoted;
+      } else if(ch===separator && !quoted) count++;
+    }
+    return count;
+  }
+  function detectDelimiter(text){
+    const sample=text.split(/\r?\n/).filter(line=>line.trim()!=="").slice(0,12);
+    const candidates=[",",";","\t","|"];
+    let best=",", bestScore=-Infinity;
+    for(const sep of candidates){
+      const counts=sample.map(line=>countUnquoted(line,sep));
+      const positive=counts.filter(n=>n>0);
+      if(!positive.length) continue;
+      const mean=positive.reduce((a,b)=>a+b,0)/positive.length;
+      const variance=positive.reduce((a,b)=>a+(b-mean)**2,0)/positive.length;
+      const consistency=positive.length/sample.length;
+      const score=mean*10-variance*2+consistency*5;
+      if(score>bestScore){bestScore=score;best=sep;}
+    }
+    return best;
+  }
+  function parseDelimited(text, sep){
+    const rows=[]; let row=[], cell="", quoted=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i], next=text[i+1];
+      if(ch === '"'){
+        if(quoted && next === '"'){cell+='"';i++;}
+        else quoted=!quoted;
+      } else if(ch===sep && !quoted){row.push(cell);cell="";}
+      else if((ch==="\n" || ch==="\r") && !quoted){
+        if(ch==="\r" && next==="\n") i++;
+        row.push(cell); rows.push(row); row=[]; cell="";
+      } else cell+=ch;
+    }
+    if(cell.length || row.length){row.push(cell);rows.push(row);}
+    // Preserve completely blank rows inside the file for structural diagnostics.
+    // Remove only trailing empty records produced by the final newline.
+    while(rows.length && rows[rows.length-1].every(v=>String(v ?? "").trim()==="")) rows.pop();
+    return rows;
+  }
+  function normalizeRows(rows){
+    if(!rows || rows.length<1) throw new Error("El archivo no contiene filas legibles.");
+    const headerInfo=inspectHeaders(rows[0]);
+    const headers=headerInfo.headers;
+    const sourceRows=rows.slice(1);
+    const blankRows=sourceRows.filter(row=>!row.some(v=>String(v??"").trim()!=="")).length;
+    const data=sourceRows.filter(row=>row.some(v=>String(v??"").trim()!=="")).map(row=>{
+      const obj={};
+      headers.forEach((h,i)=>obj[h]=row[i]===undefined?"":row[i]);
+      return obj;
+    });
+    return {headers,data,headerIssues:headerInfo.issues,blankRows};
+  }
+  function isMissing(v){
+    if(v===null || v===undefined) return true;
+    const s=String(v).trim().toLowerCase();
+    return s==="" || ["na","n/a","nan","null","none"].includes(s);
+  }
+  function parseDateCandidate(value){
+    const s = String(value ?? "").trim();
+    if(!s) return null;
+
+    // ISO-like dates and timestamps: YYYY-MM-DD or YYYY/MM/DD.
+    let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})(?:[ T].*)?$/);
+    if(m){
+      const y=+m[1], mo=+m[2], d=+m[3];
+      const dt=new Date(Date.UTC(y,mo-1,d));
+      return dt.getUTCFullYear()===y && dt.getUTCMonth()===mo-1 && dt.getUTCDate()===d ? "YMD" : null;
+    }
+
+    // Day-first or month-first numeric dates.
+    m = s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})(?:[ T].*)?$/);
+    if(m){
+      const a=+m[1], b=+m[2], y=+(m[3].length===2 ? (m[3] >= "70" ? "19"+m[3] : "20"+m[3]) : m[3]);
+      if(a<1 || a>31 || b<1 || b>31) return null;
+      // If one component exceeds 12, its role is unambiguous.
+      if(a>12 && b<=12) return "DMY";
+      if(b>12 && a<=12) return "MDY";
+      // Ambiguous numeric dates are recognized as dates, but their order is not guessed.
+      return "AMBIGUOUS_NUMERIC_DATE";
+    }
+
+    // English month names, e.g. 26-Feb-2025 or Feb 26, 2025.
+    const monthNames="jan feb mar apr may jun jul aug sep oct nov dec january february march april june july august september october november december".split(" ");
+    if(/[a-z]/i.test(s) && /\d/.test(s)){
+      const lower=s.toLowerCase();
+      if(monthNames.some(mon=>new RegExp("\\b"+mon+"\\b","i").test(lower))){
+        const parsed=Date.parse(s);
+        if(!Number.isNaN(parsed)) return "TEXT_MONTH";
+      }
+    }
+    return null;
+  }
+
+  function numericStyle(value){
+    const s=String(value ?? "").trim().replace(/\s/g,"");
+    if(!s) return null;
+    if(!/^[+-]?[\d.,]+(?:[eE][+-]?\d+)?$/.test(s)) return null;
+    const mantissa=s.split(/[eE]/)[0];
+    const commas=(mantissa.match(/,/g)||[]).length;
+    const dots=(mantissa.match(/\./g)||[]).length;
+    if(commas && dots){
+      return mantissa.lastIndexOf(",") > mantissa.lastIndexOf(".") ? "decimal_comma_thousands_dot" : "decimal_dot_thousands_comma";
+    }
+    if(commas===1) return "comma_decimal_or_thousands";
+    if(commas>1) return "comma_grouped";
+    if(dots===1) return "dot_decimal_or_thousands";
+    if(dots>1) return "dot_grouped";
+    return "integer";
+  }
+
+  function inferType(values){
+    const valid=values.filter(v=>!isMissing(v)).map(v=>String(v).trim());
+    if(!valid.length) return {type:"Sin datos",datePercent:0,numericPercent:0,dateFormats:[],numericStyles:[]};
+
+    const dateKinds=valid.map(parseDateCandidate);
+    const dateCount=dateKinds.filter(Boolean).length;
+    const datePercent=100*dateCount/valid.length;
+    const numericKinds=valid.map(numericStyle);
+    const numericCount=numericKinds.filter(Boolean).length;
+    const numericPercent=100*numericCount/valid.length;
+    const dateFormats=[...new Set(dateKinds.filter(Boolean))];
+    const numericStyles=[...new Set(numericKinds.filter(Boolean))];
+    const unique=new Set(valid).size;
+
+    if(datePercent>=80){
+      const mixed=dateFormats.length>1;
+      return {
+        type:mixed ? "Fecha (formatos mixtos)" : "Posible fecha",
+        datePercent,numericPercent,dateFormats,numericStyles
+      };
+    }
+    if(numericPercent>=80){
+      return {
+        type:"Numeric (texto/número)",
+        datePercent,numericPercent,dateFormats,numericStyles
+      };
+    }
+    if(unique<=Math.min(20,Math.max(3,valid.length*.1))){
+      return {type:"Categórica (posible)",datePercent,numericPercent,dateFormats,numericStyles};
+    }
+    return {type:"Texto",datePercent,numericPercent,dateFormats,numericStyles};
+  }
+
+  function inspectHeaders(rawHeaders){
+    const seen=new Map();
+    const headers=[];
+    const issues=[];
+    rawHeaders.forEach((raw,i)=>{
+      const original=String(raw ?? "").trim();
+      let name=original;
+      if(!name){
+        name=`variable_${i+1}`;
+        issues.push(`Encabezado vacío en columna ${i+1}; se muestra como ${name}.`);
+      }
+      const key=name.toLocaleLowerCase();
+      const count=(seen.get(key)||0)+1;
+      seen.set(key,count);
+      if(count>1){
+        const uniqueName=`${name}__${count}`;
+        issues.push(`Encabezado duplicado "${name}" en columna ${i+1}; se muestra como "${uniqueName}".`);
+        name=uniqueName;
+      }
+      headers.push(name);
+    });
+    return {headers,issues};
+  }
+
+  function summarizeColumn(values){
+    const valid=values.filter(v=>!isMissing(v));
+    const inferred=inferType(values);
+    const missing=values.length-valid.length;
+    const hints=[];
+    if(inferred.datePercent>=50){
+      hints.push(`${inferred.datePercent.toFixed(1)} % de valores reconocidos como fecha`);
+      if(inferred.dateFormats.length>1) hints.push("formatos temporales heterogéneos");
+      if(inferred.dateFormats.includes("AMBIGUOUS_NUMERIC_DATE")) hints.push("orden día/mes pendiente de confirmar");
+      const invalid=valid.filter(v=>!parseDateCandidate(v)).length;
+      if(invalid) hints.push(`${invalid} valor(es) no reconocidos como fecha; revisar posibles fechas inválidas o texto`);
+    } else if(inferred.numericPercent>=50){
+      hints.push(`${inferred.numericPercent.toFixed(1)} % de valores con apariencia numérica`);
+      if(inferred.numericStyles.some(x=>x.includes("comma"))) hints.push("posible uso de coma decimal o separador de miles");
+      if(inferred.numericStyles.some(x=>x.includes("dot"))) hints.push("posible uso de punto decimal o separador de miles");
+      const invalid=valid.filter(v=>!numericStyle(v)).length;
+      if(invalid) hints.push(`${invalid} valor(es) no numéricos o contaminados; revisar antes de convertir`);
+    }
+    return {type:inferred.type,missing,valid:valid.length,unique:new Set(valid.map(v=>String(v))).size,hints};
+  }
+  function escapeHtml(v){
+    return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+
+  let latestParsed = null;
+  let latestStadv = null;
+  let latestPreparationInspection = null;
+  let preparationBusy = false;
+
+  function setStatus(text, color="#c18b32"){
+    $("statusText").textContent=text;
+    $("statusDot").style.background=color;
+  }
+
+  function showWorkflowPanels(){
+    $("stadvPanel").classList.remove("hidden");
+    $("modulesPanel").classList.remove("hidden");
+  }
+
+  function displayStadvError(message){
+    showWorkflowPanels();
+    $("stadvBadge").textContent="ERROR";
+    $("stadvMessage").className="alert error";
+    $("stadvMessage").textContent=message;
+    $("temporalFindings").innerHTML='<div class="empty">Sin diagnóstico temporal.</div>';
+    $("modulesBadge").textContent="BLOQUEADO";
+    $("modulesMessage").className="alert info";
+    $("modulesMessage").textContent="Module recommendations will not be issued without a valid STADV assessment.";
+    $("moduleCards").innerHTML="";
+    $("moduleConfig").classList.add("hidden");
+    $("moduleExecutionResult").classList.add("hidden");
+    setStatus("STADV unavailable","#b33b3b");
+  }
+
+  function renderTable(headers, rows, className=""){
+    if(!Array.isArray(rows) || !rows.length) return '<div class="empty">No results are available for this section.</div>';
+    const head=`<thead><tr>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>`;
+    const body=rows.map(row=>`<tr>${row.map(value=>`<td>${escapeHtml(value ?? "—")}</td>`).join("")}</tr>`).join("");
+    return `<table class="${className}">${head}<tbody>${body}</tbody></table>`;
+  }
+
+  function renderKeyValueTable(items){
+    const rows=Object.entries(items||{}).filter(([,v])=>v!==null && v!==undefined && String(v).trim()!=="")
+      .map(([k,v])=>[k, typeof v==="boolean" ? (v ? "Sí" : "No") : v]);
+    return renderTable(["Indicador","Resultado"], rows);
+  }
+
+  function inspectVariableReadiness(parsed){
+    if(!parsed?.headers || !parsed?.data) return [];
+    const missingTokens=new Set(["","na","n/a","nan","null","none","<na>","—","-"]);
+    const numericToken = value => {
+      if(typeof value==="number") return Number.isFinite(value);
+      const s=String(value??"").trim().replace(/\u00a0/g," ");
+      if(!s || missingTokens.has(s.toLowerCase())) return false;
+      return /^[+-]?(?:\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)\s*(?:[A-Za-z°%µμ/._-]+)?$/.test(s);
+    };
+    return parsed.headers.map(name=>{
+      const values=parsed.data.map(row=>row[name]).filter(v=>!missingTokens.has(String(v??"").trim().toLowerCase()));
+      if(!values.length) return {variable:name,kind:"Sin datos válidos",status:"No utilizable",action:"Revisar valores ausentes.",numeric:false,convertible:false};
+      const nativeNumbers=values.every(v=>typeof v==="number" && Number.isFinite(v));
+      const numericStrings=values.every(numericToken);
+      const dateLike=values.length>0 && values.every(v=>{
+        const s=String(v).trim();
+        return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[ T].*)?$/.test(s) || /^\d{1,2}[-/]\d{1,2}[-/]\d{4}$/.test(s);
+      });
+      if(nativeNumbers) return {variable:name,kind:"Numérica",status:"Compatible",action:"Lista para análisis numérico.",numeric:true,convertible:false};
+      if(numericStrings) return {variable:name,kind:"Numérica almacenada como texto / con sufijos",status:"Requiere conversión",action:"Se extraerá el valor numérico y se informarán los sufijos detectados.",numeric:false,convertible:true};
+      if(dateLike || /(^|_)(time|date|fecha|datetime)(_|$)/i.test(name)) return {variable:name,kind:"Temporal",status:"Uso específico",action:"Utilizar como eje o columna temporal.",numeric:false,convertible:false};
+      if(/lat|lon|coord|latitude|longitude/i.test(name)) return {variable:name,kind:"Coordenada geográfica",status:"Uso específico",action:"Verificar formato y rango de coordenadas.",numeric:false,convertible:false};
+      return {variable:name,kind:"Texto / categórica o mixta",status:"Revisión requerida",action:"Contiene valores que no pueden interpretarse inequívocamente como números.",numeric:false,convertible:false};
+    });
+  }
+  function readinessRows(parsed){
+    return inspectVariableReadiness(parsed).map(x=>[
+      x.variable,
+      x.kind,
+      x.status,
+      x.action
+    ]);
+  }
+
+  function renderStadvResult(result){
+    latestStadv=result;
+    showWorkflowPanels();
+    $("stadvBadge").textContent="ASSESSMENT COMPLETED";
+    $("stadvMessage").className="alert success";
+    $("stadvMessage").textContent="STADV completed successfully. The original dataset remains unchanged.";
+
+    // The backend adapter translates the real STADV report into dashboard sections.
+    // The raw report remains available as technical detail, not as the primary display.
+    const dashboard=result.dashboard||{};
+    const profile=result.dataset_profile||{};
+    const profileRows=[
+      ["Objeto recibido",profile.object_type||"—"],
+      ["Motor",profile.engine||"—"],
+      ["Dimensiones",Array.isArray(profile.shape)?`${profile.shape[0]} filas × ${profile.shape[1]} columnas`:"—"],
+      ["Valores ausentes",profile.missing_total??"—"],
+      ["Filas duplicadas (diagnóstico; no eliminadas)",profile.duplicate_rows??"—"],
+      ["Memoria estimada",profile.memory_usage_bytes!==undefined?`${Number(profile.memory_usage_bytes).toLocaleString("es-CL")} bytes`:"—"],
+      ["Transformación de valores",profile.values_transformed===false?"No; valores conservados":"No informado"],
+      ["Filas eliminadas",profile.rows_removed??"—"]
+    ];
+    const dtypeRows=Object.entries(profile.dtypes||{}).map(([column,dtype])=>[column,dtype,(profile.missing_by_column||{})[column]??0]);
+    $("pandasProfile").innerHTML=renderTable(["Control de conversión","Resultado"],profileRows)+
+      `<h4 class="table-caption">Tipos de datos reconocidos por pandas</h4>`+
+      renderTable(["Columna","dtype pandas","Ausentes"],dtypeRows);
+    const temporal=dashboard.temporal_diagnostics||[];
+    $("temporalFindings").innerHTML=renderTable(
+      ["Grouping variable","Grupo","Frecuencia","Esperados","Observados","Missing periods","Missing (%)"],
+      temporal.map(x=>[x.grouping_variable,x.group,x.frequency,x.expected,x.observed,x.missing_periods,x.missing_percent])
+    );
+
+    renderModuleRecommendations(result);
+    setStatus("STADV completado","#16794b");
+    $("stadvPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  const MODULE_DEFINITIONS = [
+    {id:"gridbuild",name:"GRIDBUILD",description:"Completa la grilla espacio-temporal de estaciones y períodos.",recommended:"GRIDBUILD"},
+    {id:"graphbuild",name:"GRAPHBUILD",description:"Genera visualizaciones y análisis exploratorios del dataset.",recommended:"GRAPHBUILD"},
+    {id:"mix_imputed",name:"MIX_IMPUTED",description:"Ejecuta imputación híbrida temporal y espacial sobre las variables seleccionadas.",recommended:"MIX_IMPUTED"},
+    {id:"integration",name:"INTEGRATION",description:"Integra el dataset principal con un dataset externo según las variables y el modo indicados.",recommended:"INTEGRATION"},
+    {id:"satellite",name:"SATELLITE",description:"Consulta y descarga datos desde el proveedor y dataset satelital especificados.",recommended:"SATELLITE"}
+  ];
+
+  function renderModuleRecommendations(result){
+    const dashboard=result.dashboard||{};
+    const recommendations=dashboard.module_recommendations||result.module_recommendations||[];
+    const recommended=new Map(recommendations.map(m=>[String(m.name||m.module||"").toUpperCase(),m]));
+    $("modulesBadge").textContent=`${MODULE_DEFINITIONS.length} APIs AVAILABLE`;
+    $("modulesMessage").className="alert success";
+    $("modulesMessage").textContent="MEQATEC APIs are available from this panel. STADV recommendations provide guidance; no module runs without your authorization.";
+    $("moduleCards").innerHTML=MODULE_DEFINITIONS.map(m=>{
+      const rec=recommended.get(m.name);
+      const status=rec?"RECOMMENDED BY STADV":"AVAILABLE · MANUAL SELECTION";
+      const detail=rec?.diagnostic_finding||m.description;
+      return `<article class="module-card"><div class="module-state">${escapeHtml(status)}</div><h3>${escapeHtml(m.name)}</h3><p>${escapeHtml(detail)}</p><button class="btn btn-primary" type="button" data-run-module="${m.id}">Configure and run</button></article>`;
+    }).join("");
+    document.querySelectorAll("[data-run-module]").forEach(button=>button.addEventListener("click",()=>openModuleConfig(button.dataset.runModule)));
+  }
+
+  // Cada API solicita sus parámetros de forma guiada, uno por uno.
+  // Las firmas del motor MEQATEC no se modifican: el dashboard construye
+  // los argumentos y el backend invoca la función correspondiente.
+  const MODULE_WIZARDS = {
+    gridbuild: [
+      {name:"time_column",label:"Columna temporal",type:"datetime_column_select",required:true,default:"time"},
+      {name:"convert_time",label:"Convertir columna temporal a datetime antes de GRIDBUILD",type:"checkbox",default:true},
+      {name:"station_column",label:"Columna de estación / serie",type:"column_select",required:true,default:"station"},
+      {name:"frequency",label:"Frecuencia temporal",type:"select",required:false,options:[["","Automática"],["D","Diaria"],["W","Semanal"],["MS","Mensual"],["YS","Anual"]]},
+      {name:"aggregation",label:"Agregación (solo MS o YS)",type:"select",required:false,options:[["","Sin agregación"],["mean","Media"],["median","Mediana"],["count","Conteo"]]}
+    ],
+    graphbuild: [
+      {name:"type",label:"Tipo de gráfico",type:"select",required:true,options:[["spatial","Spatial"],["boxplot","Boxplot"],["vertical_profile","Vertical profile"],["normalized_series","Normalized series"],["correlation","Correlation"],["scatter","Scatter"],["pca","PCA"],["autocorrelation","Autocorrelation"]]},
+      {name:"variable",label:"Variable(s) a representar",type:"column_multiselect",required:true,help:"Selecciona columnas reales del dataset. Scatter requiere exactamente dos; correlation y PCA requieren al menos dos."},
+      {name:"graph_options",label:"Opciones específicas",type:"dynamic_graph_options"},
+      {name:"convert_numeric",label:"Autorizar conversión validada de variables numéricas almacenadas como texto",type:"numeric_conversion",default:true},
+      {name:"title",label:"Título de la figura (opcional)",type:"text",required:false}
+    ],
+    mix_imputed: [
+      {name:"variables_to_impute",label:"Variables que se imputarán",type:"column_multiselect",required:true,numericOnly:true},
+      {name:"convert_numeric",label:"Convertir variables seleccionadas desde texto a numérico cuando corresponda",type:"checkbox",default:true},
+      {name:"time_column",label:"Columna temporal",type:"column_select",required:true,default:"time"},
+      {name:"latitude_column",label:"Columna de latitud (opcional si no existe)",type:"optional_column_select",required:false,default:"latitude"},
+      {name:"longitude_column",label:"Columna de longitud (opcional si no existe)",type:"optional_column_select",required:false,default:"longitude"},
+      {name:"complete_time_grid",label:"Completar grilla temporal antes de imputar",type:"checkbox",default:false}
+    ],
+    integration: [
+      {name:"external_dataset",label:"Segundo dataset del workspace",type:"dataset_select",required:true},
+      {name:"variables",label:"Variables externas que se integrarán",type:"column_multiselect",required:true,source:"external"},
+      {name:"mode",label:"Modo",type:"select",required:true,options:[["match","MATCH"],["union","UNION"]]},
+      {name:"time_column",label:"Columna temporal",type:"column_select",required:true,default:"time"},
+      {name:"latitude_column",label:"Columna de latitud (opcional si no existe)",type:"optional_column_select",required:false,default:"latitude"},
+      {name:"longitude_column",label:"Columna de longitud (opcional si no existe)",type:"optional_column_select",required:false,default:"longitude"},
+      {name:"depth_column",label:"Columna de profundidad (opcional)",type:"optional_column_select"},
+      {name:"spatial_neighbors",label:"Número de vecinos espaciales",type:"number",required:true,default:3,min:1}
+    ],
+    satellite: [
+      {name:"satellite",label:"Proveedor",type:"select",required:true,options:[["earthaccess","Earthaccess"],["copernicus","Copernicus Marine"]]},
+      {name:"dataset_id",label:"Identificador exacto del dataset",type:"text",required:true},
+      {name:"variables",label:"Variables (separadas por coma; opcional)",type:"text",required:false},
+      {name:"bbox",label:"Bounding box: oeste, sur, este, norte",type:"text",required:true,placeholder:"-75,-46,-72.5,-43.5"},
+      {name:"start_date",label:"Fecha inicial",type:"date",required:true},
+      {name:"end_date",label:"Fecha final",type:"date",required:true},
+      {name:"temporal_resolution",label:"Resolución temporal",type:"select",required:true,options:[["daily","Diaria"],["monthly","Mensual"],["annual","Anual"]]},
+      {name:"depth",label:"Profundidad (opcional)",type:"text",required:false},
+      {name:"output_dir",label:"Directorio de salida",type:"text",required:true,default:"downloads"},
+      {name:"file_type",label:"Formato de salida",type:"select",required:true,options:[["dataframe","DataFrame"],["netcdf","NetCDF"]]}
+    ]
+  };
+
+  const GRAPH_OPTIONS = {
+    spatial: [
+      {name:"station",label:"Columna identificadora de estación",type:"column_select",required:true,default:"station"},
+      {name:"statistic",label:"Estadístico espacial",type:"select",default:"mean",options:[["mean","Media"],["median","Mediana"],["count","Conteo"],["sum","Suma"]]},
+      {name:"show_field",label:"Mostrar campo espacial interpolado",type:"checkbox",default:false},
+      {name:"field",label:"Modo del campo interpolado",type:"select",default:"",options:[["","Automático"],["localized","Localizado"],["complete","Completo"],["true","Activado"],["false","Desactivado"]]},
+      {name:"show_stations",label:"Mostrar estaciones",type:"checkbox",default:false},
+      {name:"show_station_labels",label:"Mostrar etiquetas de estaciones",type:"checkbox",default:false},
+      {name:"station_size",label:"Tamaño de estaciones",type:"number",default:12,min:1},
+      {name:"station_label_size",label:"Tamaño de etiquetas (opcional)",type:"number",min:0.1},
+      {name:"background_map",label:"Mapa de fondo",type:"select",default:"standard",options:[
+        ["standard","Standard"],["light","Light"],["dark","Dark"],["none","None"],
+        ["osm","OpenStreetMap"],["river","River"],["terrain","Terrain"],["watercolor","Watercolor"],["toner","Toner"]
+      ]},
+      {name:"show_context_map",label:"Mostrar mapa contextual global",type:"checkbox",default:false},
+      {name:"tile_zoomin",label:"Zoom de teselas (-2 a 5)",type:"number",default:2,min:-2,max:5},
+      {name:"category_column",label:"Columna categórica (opcional)",type:"optional_column_select"},
+      {name:"category",label:"Categoría o valor de categoría (opcional)",type:"text",required:false},
+      {name:"show_boundaries",label:"Mostrar límites de categorías",type:"checkbox",default:false},
+      {name:"show_labels_category",label:"Mostrar etiquetas de categorías",type:"checkbox",default:false},
+      {name:"focus_station",label:"Centrar mapa en estación (opcional)",type:"text",required:false},
+      
+      {name:"grid_resolution",label:"Resolución de interpolación",type:"number",default:160,min:20,max:1000},
+      {name:"radius",label:"Radio relativo de interpolación (0.1–3.0)",type:"number",default:1.1,min:0.1,max:3},
+      {name:"transparency",label:"Transparencia del campo (0–1)",type:"number",default:0.65,min:0,max:1},
+      {name:"ncol",label:"Número de paneles por fila",type:"number",default:2,min:1}
+    ],
+    boxplot: [
+      {name:"category_column",label:"Categorical column",type:"category_column_select",required:true},
+      {name:"show_statistics",label:"Generate descriptive statistics",type:"checkbox",default:true}
+    ],
+    vertical_profile: [
+      {name:"vertical_variable",label:"Coordenada vertical",type:"column_select",required:true},
+      {name:"station",label:"Estación (opcional)",type:"optional_category_select"},
+      {name:"reverse_vertical",label:"Invertir eje vertical",type:"checkbox",default:true},
+      {name:"profile_scope",label:"Alcance del perfil",type:"select",options:[["station","Por estación"],["global","Global"],["both","Ambos"]]}
+    ],
+    normalized_series: [],
+    correlation: [
+      {name:"aggregation",label:"Agregación temporal",type:"select",options:[["none","Sin agregación"],["monthly","Mensual"]]},
+      {name:"method",label:"Método",type:"select",options:[["pearson","Pearson"],["spearman","Spearman"],["kendall","Kendall"]]},
+      {name:"matrix",label:"Matrix display",type:"select",options:[["complete","Complete"],["half","Half (upper triangle hidden)"]]}
+    ],
+    scatter: [
+      {name:"method",label:"Método estadístico",type:"select",options:[["pearson","Pearson"],["spearman","Spearman"],["kendall","Kendall"]]},
+      {name:"show_trend",label:"Mostrar tendencia lineal",type:"checkbox",default:true},
+      {name:"show_equation",label:"Mostrar ecuación",type:"checkbox",default:true},
+      {name:"show_statistic",label:"Mostrar estadístico, p y n",type:"checkbox",default:true}
+    ],
+    pca: [
+      {name:"method",label:"Método PCA",type:"select",options:[["correlation","Correlación (estandariza variables)"],["covariance","Covarianza (conserva escalas)"]]},
+      {name:"center",label:"Centrar variables",type:"select",options:[["","Automático"],["true","Sí"],["false","No"]]},
+      {name:"scale",label:"Escalar variables",type:"select",options:[["","Automático"],["true","Sí"],["false","No"]]},
+      {name:"n_components",label:"Número de componentes (opcional)",type:"number",min:1},
+      {name:"group",label:"Columna para agrupar observaciones (opcional)",type:"optional_column_select"},
+      {name:"show_scree",label:"Mostrar scree / varianza explicada",type:"checkbox",default:true},
+      {name:"show_loadings",label:"Mostrar cargas de variables",type:"checkbox",default:true},
+      {name:"show_scores",label:"Mostrar scores de observaciones",type:"checkbox",default:true},
+      {name:"show_biplot",label:"Mostrar biplot PC1–PC2",type:"checkbox",default:true}
+    ],
+    autocorrelation: [
+      {name:"aggregation",label:"Agregación temporal",type:"select",options:[["monthly","Mensual"],["none","Sin agregación"]]},
+      {name:"statistic",label:"Estadístico de agregación",type:"select",options:[["mean","Media"],["median","Mediana"],["max","Máximo"],["min","Mínimo"]]},
+      {name:"method",label:"Método",type:"select",options:[["pearson","Pearson"],["spearman","Spearman"],["kendall","Kendall"]]},
+      {name:"max_lag",label:"Máximo desfase (lag)",type:"number",default:24,min:1},
+      
+      {name:"detrend",label:"Eliminar tendencia lineal",type:"checkbox",default:false}
+    ]
+  };
+
+  let wizardState = null;
+  let externalParsed = null;
+
+  function openModuleConfig(id){
+    const definition=MODULE_DEFINITIONS.find(x=>x.id===id);
+    if(!definition || !MODULE_WIZARDS[id]) return;
+    if(id!=="satellite" && !latestParsed?.data?.length){
+      showMessage("Primero debes cargar el dataset principal.","error");
+      return;
+    }
+    if(id==="integration" && datasetRegistry.size<2){
+      showMessage("INTEGRATION requiere al menos dos datasets cargados en el workspace.","error");
+      return;
+    }
+    wizardState={id,step:0,values:{}};
+    if(id!=="satellite" && activeDatasetId){
+      wizardState.values.source_dataset=activeDatasetId;
+      wizardState.sourceDatasetId=activeDatasetId;
+    }
+    if(id==="graphbuild"){
+      wizardState.values.convert_numeric=true;
+    }
+    $("moduleExecutionResult").classList.add("hidden");
+    renderModuleWizard();
+    $("moduleConfig").classList.remove("hidden");
+    $("moduleConfig").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function getWizardSteps(moduleId){
+    const steps=(MODULE_WIZARDS[moduleId]||[]).slice();
+    if(moduleId!=="satellite"){
+      steps.unshift({
+        name:"source_dataset",
+        label:"Dataset de entrada · selecciona Original, Standardized, Prepared o una salida de otro módulo",
+        type:"dataset_select",required:true,default:activeDatasetId,source:"workspace"
+      });
+    }
+    return steps;
+  }
+
+
+  function moduleHelpText(id,type){
+    if(id==="graphbuild") return `GRAPHBUILD · ${type||"selecciona un gráfico"}`;
+    return ({gridbuild:"Completa discontinuidades temporales sin imputar ni interpolar valores.",mix_imputed:"Imputa únicamente las variables seleccionadas y conserva los valores observados.",integration:"Integra dos datasets independientes mediante MATCH o UNION.",satellite:"Consulta un proveedor y dataset satelital mediante su API."})[id]||"Configura el módulo.";
+  }
+  function renderDynamicOption(opt,value){
+    const v=value??opt.default??(opt.type==="checkbox"?false:"");
+    if(opt.type==="select") return `<label>${escapeHtml(opt.label)}<select name="dynamic_${opt.name}">${opt.options.map(([a,b])=>`<option value="${escapeHtml(a)}" ${String(v)===String(a)?"selected":""}>${escapeHtml(b)}</option>`).join("")}</select></label>`;
+    if(opt.type==="checkbox") return `<label class="checkline"><input type="checkbox" name="dynamic_${opt.name}" ${v?"checked":""}> ${escapeHtml(opt.label)}</label>`;
+    if(opt.name==="category_order") return `<label>${escapeHtml(opt.label)}<input name="dynamic_${opt.name}" type="text" value="${escapeHtml(Array.isArray(v)?v.join(", "):v)}" placeholder="Select a categorical column first"></label>`;
+    if(opt.type==="category_column_select"){
+      const headers=latestParsed?.headers||[];
+      const variableNames=Array.isArray(wizardState?.values?.variable)?wizardState.values.variable:[];
+      const rows=latestParsed?.data||[];
+      const categorical=headers.filter(name=>{
+        if(variableNames.includes(name)) return false;
+        const values=rows.map(row=>row?.[name]).filter(v=>v!==null&&v!==undefined&&String(v).trim()!=="");
+        if(!values.length) return false;
+        const sample=values.slice(0,Math.min(values.length,500));
+        const textLike=sample.some(v=>typeof v==="string"&&!/^[-+]?(?:\\d+\\.?\\d*|\\.\\d+)$/.test(String(v).trim()));
+        const uniqueCount=new Set(sample.map(v=>String(v).trim())).size;
+        const numericLowCardinality=uniqueCount>1 && uniqueCount<=30 && uniqueCount/sample.length<=0.05;
+        return textLike || numericLowCardinality;
+      });
+      return `<label>${escapeHtml(opt.label)}<select name="dynamic_${opt.name}"><option value="">Select categorical column</option>${categorical.map(name=>`<option value="${escapeHtml(name)}" ${String(v)===String(name)?"selected":""}>${escapeHtml(name)}</option>`).join("")}</select></label>`;
+    }
+    if(opt.type==="column_select"||opt.type==="optional_column_select"){
+      const headers=latestParsed?.headers||[];
+      return `<label>${escapeHtml(opt.label)}<select name="dynamic_${opt.name}">${opt.type==="optional_column_select"?'<option value="">No especificar</option>':'<option value="">Seleccionar columna</option>'}${headers.map(h=>`<option value="${escapeHtml(h)}" ${String(v)===String(h)?"selected":""}>${escapeHtml(h)}</option>`).join("")}</select></label>`;
+    }
+    return `<label>${escapeHtml(opt.label)}<input name="dynamic_${opt.name}" type="number" value="${escapeHtml(v)}" ${opt.min!==undefined?`min="${opt.min}"`:""} ${opt.max!==undefined?`max="${opt.max}"`:""}></label>`;
+  }
+
+  function renderModuleWizard(){
+    const state=wizardState;
+    if(!state) return;
+    const definition=MODULE_DEFINITIONS.find(x=>x.id===state.id);
+    const steps=getWizardSteps(state.id);
+    const step=steps[state.step];
+    const value=state.values[step.name] ?? step.default ?? "";
+    let control="";
+    if(step.type==="select"){
+      control=`<select name="wizardAnswer">${step.options.map(([v,label])=>`<option value="${escapeHtml(v)}" ${String(value)===String(v)?"selected":""}>${escapeHtml(label)}</option>`).join("")}</select>`;
+    } else if(step.type==="dynamic_graph_options"){
+      const kind=state.values.type||"";
+      const opts=GRAPH_OPTIONS[kind]||[];
+      control=opts.length ? opts.map(opt=>renderDynamicOption(opt,state.values[opt.name])).join("") : '<div class="alert info">This graph type uses module defaults and requires no additional options.</div>';
+      if(kind==="boxplot"){
+        control += '<p class="footer-note">Choose the categorical column. Category labels are read directly from that column and passed to the original GRAPHBUILD engine.</p>';
+      }
+      if(kind==="spatial"){
+        control += '<p class="footer-note">Los fondos disponibles en la API original son standard, light, dark, none, osm, river, terrain, watercolor y toner. Los fondos de teselas requieren conexión a Internet.</p>';
+      }
+    } else if(step.type==="numeric_conversion"){
+      const selected=Array.isArray(state.values.variable)?state.values.variable:[];
+      const readiness=inspectVariableReadiness(latestParsed);
+      const candidates=selected.map(name=>readiness.find(x=>x.variable===name)).filter(Boolean);
+      const extra=[];
+      if(state.values.type==="spatial"){
+        for(const key of ["latitude_column","longitude_column"]){
+          const chosen=state.values[key] || latestParsed?.headers?.find(h=>h.toLowerCase()===key.replace("_column",""));
+          const item=readiness.find(x=>x.variable===chosen);
+          if(item) extra.push(item);
+        }
+      }
+      const items=[...new Map([...candidates,...extra].map(x=>[x.variable,x])).values()];
+      const needs=items.filter(x=>x.convertible).map(x=>x.variable);
+      const details=items.length?`<div class="readiness-list">${items.map(x=>`<p><strong>${escapeHtml(x.variable)}</strong> — ${escapeHtml(x.kind)} · ${escapeHtml(x.status)}</p>`).join("")}</div>`:'<p class="footer-note">No se detectaron variables seleccionadas que requieran conversión.</p>';
+      control=`${details}<label class="checkline"><input name="wizardAnswer" type="checkbox" ${value!==false?"checked":""}> Autorizar conversión segura de columnas numéricas almacenadas como texto antes de GRAPHBUILD.</label><p class="footer-note">La conversión se realiza en una copia de pandas. Los valores originales del dataset no se modifican. Si hay texto no numérico real, la ejecución se detendrá y mostrará ejemplos.</p>${needs.length?`<p class="footer-note">Columnas que requieren conversión: ${needs.map(escapeHtml).join(", ")}</p>`:""}`;
+    } else if(step.type==="column_multiselect"){
+      const selected=step.source==="external" && externalParsed ? externalParsed : latestParsed;
+      let cols=selected?.headers||[];
+      let readiness=[];
+      if(step.numericOnly){
+        readiness=inspectVariableReadiness(selected).filter(x=>x.numeric||x.convertible);
+        cols=readiness.map(x=>x.variable);
+      }
+      control=cols.length?`<div class="wizard-checklist">${cols.map(name=>{
+        const info=readiness.find(x=>x.variable===name);
+        const tag=info?.convertible?" · numérica almacenada como texto":" · numérica";
+        return `<label class="checkline"><input type="checkbox" name="wizardMulti" value="${escapeHtml(name)}" ${(Array.isArray(value)&&value.includes(name))?"checked":""}> ${escapeHtml(name)}${tag}</label>`;
+      }).join("")}</div>`:'<div class="alert error">No se detectaron columnas numéricas ni columnas numéricas almacenadas como texto. Revisa el formato y los separadores de valores.</div>';
+    } else if(step.type==="datetime_column_select"){
+      const headers=latestParsed?.headers||[];
+      const candidates=headers.map(name=>{
+        const vals=(latestParsed?.data||[]).map(r=>r[name]).filter(v=>!isMissing(v));
+        const tested=vals.slice(0,100);
+        const valid=tested.filter(v=>parseDateCandidate(v)!==null).length;
+        return {name,ratio:tested.length?valid/tested.length:0};
+      }).sort((a,b)=>b.ratio-a.ratio);
+      control=`<select name="wizardAnswer"><option value="">Selecciona la columna temporal</option>${candidates.map(x=>`<option value="${escapeHtml(x.name)}" ${String(value)===String(x.name)?"selected":""}>${escapeHtml(x.name)}${x.ratio>=0.8?` · candidata temporal (${Math.round(x.ratio*100)}%)`:""}</option>`).join("")}</select><p class="footer-note">Se identifican columnas con fechas o timestamps. La conversión se aplicará sobre una copia del dataset antes de GRIDBUILD.</p>`;
+    } else if(step.type==="column_select"){
+      const headers=latestParsed?.headers||[];
+      control=`<select name="wizardAnswer"><option value="">Selecciona una columna</option>${headers.map(name=>`<option value="${escapeHtml(name)}" ${String(value)===String(name)?"selected":""}>${escapeHtml(name)}</option>`).join("")}</select>`;
+    } else if(step.type==="optional_column_select"){
+      const headers=latestParsed?.headers||[];
+      control=`<select name="wizardAnswer"><option value="">No especificar</option>${headers.map(name=>`<option value="${escapeHtml(name)}" ${String(value)===String(name)?"selected":""}>${escapeHtml(name)}</option>`).join("")}</select>`;
+    } else if(step.type==="optional_category_select"){
+      const h=latestParsed?.headers?.find(x=>x.toLowerCase()==="station");
+      const vals=h?[...new Set((latestParsed.data||[]).map(r=>r[h]).filter(Boolean).map(String))]:[];
+      control=`<select name="wizardAnswer"><option value="">Todas</option>${vals.map(x=>`<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join("")}</select>`;
+    } else if(step.type==="checkbox"){
+      control=`<label class="checkline"><input name="wizardAnswer" type="checkbox" ${value?"checked":""}> Sí</label>`;
+    } else if(step.type==="file"){
+      control=`<input name="wizardAnswer" id="wizardFileInput" type="file" accept=".csv,.tsv,.txt,.json,.xlsx,.xls,.ods"><div id="wizardFileStatus" class="footer-note">Formatos admitidos: CSV, TSV, TXT, JSON, XLSX, XLS y ODS.</div>`;
+    } else if(step.type==="dataset_select"){
+      const isSource=step.name==="source_dataset";
+      const available=[...datasetRegistry.values()].filter(item=>isSource || item.id!==wizardState.sourceDatasetId);
+      control=available.length
+        ? `<select name="wizardAnswer"><option value="">Select a workspace dataset</option>${available.map(item=>{
+            const parsed=item.preparedParsed||item.standardizedParsed||item.parsed;
+            const kind=item.workspaceMeta?.kind||item.kind||"original";
+            return `<option value="${item.id}" ${String(value)===item.id?"selected":""}>[${escapeHtml(kind)}] ${escapeHtml(item.file.name)} · ${parsed.data.length} rows × ${parsed.headers.length}</option>`;
+          }).join("")}</select>`
+        : `<div class="alert info">${isSource?"Upload or restore a dataset first.":"Load a second dataset to use INTEGRATION."}</div>`;
+    } else if(step.type==="multiselect"){
+      const convertible=inspectVariableReadiness(latestParsed).filter(x=>x.convertible);
+      control=convertible.length
+        ? `<div class="wizard-checklist">${convertible.map(x=>`<label class="checkline"><input type="checkbox" name="wizardMulti" value="${escapeHtml(x.variable)}" ${(Array.isArray(value)&&value.includes(x.variable))?"checked":""}> ${escapeHtml(x.variable)}</label>`).join("")}</div>`
+        : `<div class="alert success">No numeric columns stored as text were detected as requiring conversion.</div>`;
+    } else if(step.type==="category_multiselect"){
+      const groupColumn=state.values.group_by;
+      const rows=latestParsed?.data||[];
+      const categories=groupColumn?[...new Set(rows.map(row=>String(row?.[groupColumn]??"").trim()).filter(Boolean))]:[];
+      control=categories.length
+        ? `<div class="wizard-checklist">${categories.map(category=>`<label class="checkline"><input type="checkbox" name="wizardCategory" value="${escapeHtml(category)}" ${(Array.isArray(value)&&value.includes(category))?"checked":""}> ${escapeHtml(category)}</label>`).join("")}</div>`
+        : `<div class="alert info">Select a grouping column first to load its available categories.</div>`;
+    } else {
+      control=`<input name="wizardAnswer" type="${step.type||"text"}" value="${escapeHtml(value)}" placeholder="${escapeHtml(step.placeholder||"")}" ${step.required?"required":""} ${step.min!==undefined?`min="${step.min}"`:""}>`;
+    }
+    const progress=`Step ${state.step+1} of ${steps.length}`;
+    $("moduleConfig").innerHTML=`
+      <div class="module-state">${escapeHtml(definition.name)} · GUIDED CONFIGURATION</div>
+      <h3>${escapeHtml(definition.name)} · ${progress}</h3>
+      <p>${escapeHtml(moduleHelpText(state.id,state.values.type))}. Los parámetros mostrados corresponden al módulo y tipo de análisis seleccionados.</p>
+      <div class="module-config-question">
+        <form id="moduleWizardForm">
+          <label class="wizard-question">${escapeHtml(step.label)}</label>
+          <div class="module-form">${control}</div>
+          ${step.help?`<p class="footer-note">${escapeHtml(step.help)}</p>`:""}
+          <div class="module-actions">
+            <button class="btn btn-primary" type="submit">${state.step===steps.length-1?"Review parameters":"Continue"}</button>
+            ${state.step>0?'<button class="btn btn-light" type="button" id="wizardBack">Back</button>':""}
+            <button class="btn btn-light" type="button" id="wizardCancel">Exit</button>
+          </div>
+        </form>
+      </div>`;
+    $("moduleWizardForm").addEventListener("submit",saveWizardAnswer);
+    $("wizardCancel").addEventListener("click",()=>{$("moduleConfig").classList.add("hidden");wizardState=null;});
+    if($("wizardBack")) $("wizardBack").addEventListener("click",()=>{wizardState.step--;renderModuleWizard();});
+    const fileInput=$("wizardFileInput");
+    if(fileInput) fileInput.addEventListener("change",async event=>{
+      await handleExternalDataset(event);
+      const status=$("wizardFileStatus");
+      if(status) status.textContent=externalParsed
+        ? `Dataset externo cargado: ${externalParsed.data.length} filas · ${externalParsed.headers.length} columnas.`
+        : "Unable to load the external dataset.";
+    });
+  }
+
+  async function saveWizardAnswer(event){
+    event.preventDefault();
+    const state=wizardState, steps=getWizardSteps(state.id), step=steps[state.step];
+    const input=event.currentTarget.elements.wizardAnswer;
+    let value;
+    if(step.type==="checkbox" || step.type==="numeric_conversion") value=input.checked;
+    else if(step.type==="multiselect" || step.type==="column_multiselect") value=[...event.currentTarget.querySelectorAll('input[name="wizardMulti"]:checked')].map(x=>x.value);
+    else if(step.type==="category_multiselect") value=[...event.currentTarget.querySelectorAll('input[name="wizardCategory"]:checked')].map(x=>x.value);
+    else if(step.type==="file") value=externalParsed?"loaded":"";
+    else if(step.type==="dynamic_graph_options") value="configured";
+    else if(step.type==="dataset_select"){
+      value=input?.value||"";
+      const selected=datasetRegistry.get(value);
+      if(step.name==="source_dataset"){
+        const parsed=selected?.preparedParsed||selected?.standardizedParsed||selected?.parsed;
+        if(!selected||!parsed?.data?.length){alert("Select a valid workspace dataset.");return;}
+        state.sourceDatasetId=selected.id;
+        state.values.source_dataset_name=selected.file.name;
+        latestParsed=parsed;
+      } else {
+        const parsed=selected?.preparedParsed||selected?.standardizedParsed||selected?.parsed;
+        externalParsed=parsed||null;
+        state.values.external_dataset_id=selected?.id||"";
+        if(selected) state.values.external_dataset_name=selected.file.name;
+      }
+    }
+    else value=input.value.trim();
+
+    if(step.required && (value==="" || value===null || value===undefined || (Array.isArray(value)&&!value.length))){
+      alert("This parameter is required to continue.");
+      return;
+    }
+    if(step.type==="file" && !externalParsed?.data?.length){
+      alert("Select and upload the external dataset before continuing.");
+      return;
+    }
+    if(step.type==="dataset_select" && step.name!=="source_dataset" && !externalParsed?.data?.length){
+      alert("Select another loaded dataset before continuing.");
+      return;
+    }
+    state.values[step.name]=value;
+    if(step.type==="dynamic_graph_options"){
+      const invalidOption=(GRAPH_OPTIONS[state.values.type]||[]).find(opt=>{
+        const el=event.currentTarget.querySelector(`[name="dynamic_${opt.name}"]`);
+        return opt.required && (!el || !el.value);
+      });
+      if(invalidOption){alert(`Debes completar: ${invalidOption.label}`);return;}
+      (GRAPH_OPTIONS[state.values.type]||[]).forEach(opt=>{
+        const el=event.currentTarget.querySelector(`[name="dynamic_${opt.name}"]`);
+        if(el){
+          const raw=el.value;
+          state.values[opt.name]=opt.type==="checkbox"?el.checked:(opt.type==="number"?(raw===""?null:Number(raw)):raw);
+          if(opt.name==="category_order" && typeof raw==="string"){
+            state.values[opt.name]=raw.split(",").map(x=>x.trim()).filter(Boolean);
+          }
+        }
+      });
+    }
+    if(state.id==="graphbuild" && step.name==="type"){
+      const keep={type:state.values.type,variable:state.values.variable||[],convert_numeric:state.values.convert_numeric!==false};
+      Object.keys(state.values).forEach(key=>delete state.values[key]);
+      Object.assign(state.values,keep);
+      (GRAPH_OPTIONS[state.values.type]||[]).forEach(opt=>{
+        if(opt.default!==undefined) state.values[opt.name]=opt.default;
+      });
+    }
+    if(state.step<steps.length-1){
+      state.step++;
+      renderModuleWizard();
+    } else {
+      renderWizardConfirmation();
+    }
+  }
+
+  function renderWizardConfirmation(){
+    const state=wizardState, definition=MODULE_DEFINITIONS.find(x=>x.id===state.id);
+    const rows=Object.entries(state.values).filter(([k,v])=>!["external_dataset","source_dataset","source_dataset_name","external_dataset_id","external_dataset_name","graph_options"].includes(k) && v!=="" && v!==null && !(Array.isArray(v)&&!v.length)).map(([k,v])=>[k,Array.isArray(v)?v.join(", "):typeof v==="boolean"?(v?"Yes":"No"):v]);
+    if(state.values.source_dataset_name) rows.unshift(["Dataset de entrada",state.values.source_dataset_name]);
+    if(state.id==="integration" && externalParsed) rows.unshift(["Dataset externo",`${state.values.external_dataset_name||"Dataset seleccionado"} · ${externalParsed.data.length} filas · ${externalParsed.headers.length} columnas`]);
+    $("moduleConfig").innerHTML=`
+      <div class="module-state">${escapeHtml(definition.name)} · CONFIRMATION</div>
+      <h3>Review the parameters for ${escapeHtml(definition.name)}</h3>
+      <p>Execution will start only after you explicitly authorize this request.</p>
+      ${renderTable(["Parameter","Value"],rows)}
+      <div class="module-actions">
+        <button class="btn btn-primary" id="authorizeModule" type="button">Authorize and run ${escapeHtml(definition.name)}</button>
+        <button class="btn btn-light" id="editModuleParameters" type="button">Edit parameters</button>
+        <button class="btn btn-light" id="cancelModuleWizard" type="button">Cancel</button>
+      </div>`;
+    $("authorizeModule").addEventListener("click",()=>{
+      const button=$("authorizeModule");
+      button.disabled=true;
+      Promise.resolve().then(executeSelectedModule).catch(err=>{
+        const box=$("moduleExecutionResult");
+        box.classList.remove("hidden");
+        box.innerHTML=`<div class="alert error">Error al preparar la ejecución: ${escapeHtml(err?.message||err)}</div>`;
+        button.disabled=false;
+      }).finally(()=>{button.disabled=false;});
+    });
+    $("editModuleParameters").addEventListener("click",()=>{wizardState.step=0;renderModuleWizard();});
+    $("cancelModuleWizard").addEventListener("click",()=>{$("moduleConfig").classList.add("hidden");wizardState=null;});
+  }
+
+  async function handleExternalDataset(event){
+    const file=event.target.files?.[0]; if(!file) return;
+    try{
+      const ext=file.name.split(".").pop().toLowerCase();
+      if(ext==="json"){
+        const json=JSON.parse(await file.text());
+        const rows=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:null);
+        if(!rows?.length) throw new Error("JSON sin filas.");
+        const headers=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+        externalParsed={headers,data:rows.map(r=>Object.fromEntries(headers.map(h=>[h,r[h]??""]))) };
+      } else if(["csv","txt","tsv"].includes(ext)){
+        const raw=await file.text();
+        externalParsed=normalizeRows(parseDelimited(raw,ext==="tsv"?"\t":detectDelimiter(raw)));
+      } else if(["xlsx","xls","ods"].includes(ext)){
+        if(typeof XLSX==="undefined") throw new Error("No está disponible el lector Excel.");
+        const wb=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:false});
+        const sheet=wb.Sheets[wb.SheetNames[0]];
+        externalParsed=normalizeRows(XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",raw:false}));
+      } else throw new Error("Formato no admitido.");
+      const status=$("wizardFileStatus")||$("externalDatasetStatus");
+      if(status) status.textContent=`${file.name}: ${externalParsed.data.length} filas · ${externalParsed.headers.length} columnas.`;
+    }catch(err){
+      externalParsed=null;
+      const status=$("wizardFileStatus")||$("externalDatasetStatus");
+      if(status) status.textContent=`Unable to read dataset: ${err.message}`;
+    }
+  }
+
+  function splitValues(value){
+    if(Array.isArray(value)) return value.map(x=>String(x).trim()).filter(Boolean);
+    if(value===null || value===undefined || value==="") return [];
+    return String(value).split(",").map(x=>x.trim()).filter(Boolean);
+  }
+  async function executeSelectedModule(){
+    if(!wizardState) return;
+    const id=wizardState.id, answers={...wizardState.values}, parameters={...answers};
+    const sourceItem=datasetRegistry.get(wizardState.sourceDatasetId||activeDatasetId);
+    const sourceParsed=sourceItem?.preparedParsed||sourceItem?.standardizedParsed||sourceItem?.parsed;
+    if(id!=="satellite" && !sourceParsed?.data?.length){alert("Selecciona un dataset válido del Workspace.");return;}
+    delete parameters.external_dataset;
+    delete parameters.external_dataset_name;
+    delete parameters.source_dataset;
+    delete parameters.source_dataset_name;
+    delete parameters.source_dataset_id;
+    delete parameters.external_dataset_id;
+
+    if(id==="gridbuild"){
+      if(!parameters.frequency) delete parameters.frequency;
+      if(!parameters.aggregation) delete parameters.aggregation;
+    }
+    if(id==="graphbuild"){
+      delete parameters.graph_options;
+      parameters.variable=Array.isArray(parameters.variable)?parameters.variable:splitValues(parameters.variable||"");
+      if(["correlation","pca"].includes(parameters.type) && parameters.variable.length<2){alert("Este tipo de gráfico requiere al menos dos variables.");return;}
+      if(parameters.type==="scatter" && parameters.variable.length!==2){alert("SCATTER requiere exactamente dos variables.");return;}
+      if(parameters.type==="boxplot"){
+        delete parameters.category_order;
+        parameters.show_statistics=Boolean(parameters.show_statistics);
+      }
+      if(parameters.type!=="boxplot") ["category_order","show_statistics"].forEach(k=>delete parameters[k]);
+      ["group_by","show_points","log1p"].forEach(k=>delete parameters[k]);
+      if(parameters.type==="spatial" && parameters.field==="") delete parameters.field;
+      if(parameters.type==="spatial" && ["true","false"].includes(parameters.field)) parameters.field=parameters.field==="true";
+      if(parameters.type==="pca"){
+        ["center","scale"].forEach(k=>{if(parameters[k]==="true")parameters[k]=true;else if(parameters[k]==="false")parameters[k]=false;else delete parameters[k];});
+        if(parameters.n_components===null || parameters.n_components==="") delete parameters.n_components;
+      }
+      if(parameters.type==="spatial"){
+        ["station_label_size","category_column","category","focus_station"].forEach(k=>{
+          if(parameters[k]==="" || parameters[k]===null) delete parameters[k];
+        });
+      }
+      if(!parameters.title) delete parameters.title;
+    }
+    if(id==="mix_imputed"){
+      parameters.variables_to_impute=splitValues(parameters.variables_to_impute||"");
+    }
+    if(id==="integration"){
+      parameters.variables=Array.isArray(parameters.variables)?parameters.variables:splitValues(parameters.variables||"");
+      parameters.spatial_neighbors=Number(parameters.spatial_neighbors||3);
+      if(!parameters.depth_column) delete parameters.depth_column;
+      if(!externalParsed?.data?.length){alert("Select another loaded dataset to run INTEGRATION.");return;}
+    }
+    if(id==="satellite"){
+      parameters.variables=splitValues(parameters.variables||"");
+      parameters.bbox=splitValues(parameters.bbox||"").map(Number);
+      if(parameters.depth!==undefined && parameters.depth!==""){
+        const depthValue=Number(parameters.depth);
+        if(!Number.isNaN(depthValue)) parameters.depth=depthValue;
+      } else delete parameters.depth;
+    }
+
+    const resultBox=$("moduleExecutionResult");
+    resultBox.classList.remove("hidden");
+    resultBox.innerHTML='<div class="alert info">Running module on the private backend…</div>';
+    setStatus(`Ejecutando ${id.toUpperCase()}`,"#1c7890");
+    try{
+      const API_BASE_URL=window.MEQATEC_API_URL||"http://127.0.0.1:8000";
+      const payload={parameters};
+      if(id!=="satellite"){
+        payload.headers=sourceParsed.headers;
+        payload.rows=sourceParsed.data;
+        payload.prepared_dtypes=sourceItem?.preparationReport?.dtypes||sourceItem?.workspaceMeta?.dtypes||{};
+        payload.source_dataset_id=sourceItem?.id||null;
+        payload.source_dataset_name=sourceItem?.file?.name||sourceItem?.workspaceMeta?.name||null;
+      }
+      if(id==="integration"){
+        payload.external_headers=externalParsed.headers;
+        payload.external_rows=externalParsed.data;
+        payload.external_dataset_id=answers.external_dataset_id||null;
+        const externalItem=datasetRegistry.get(answers.external_dataset_id);
+        payload.external_prepared_dtypes=externalItem?.preparationReport?.dtypes||externalItem?.workspaceMeta?.dtypes||{};
+      }
+      const response=await fetch(`${API_BASE_URL.replace(/\/$/,"")}/api/modules/${id}`,{
+        method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)
+      });
+      const output=await response.json();
+      if(!response.ok) throw new Error(output.detail||`Error del módulo (${response.status}).`);
+      output._sourceParsed=sourceParsed;
+      if(output.workspace_dataset && output.result_kind==="dataframe"){
+        const saved=output.workspace_dataset;
+        const parsed={headers:output.result.headers||[],data:output.result.rows||[],headerIssues:[],blankRows:0};
+        addWorkspaceItem(saved,parsed,{name:saved.name,type:"workspace",size:0},{moduleOutput:true,preparationReport:{dtypes:output.result.dtypes||{}}});
+        refreshDatasetManager();
+        // A newly created MIX_IMPUTED / GRIDBUILD result becomes the active dataset.
+        // Activate it through the normal path so STADV runs on this exact output.
+        if(["mix_imputed","gridbuild"].includes(String(saved.kind||"").toLowerCase())){
+          activateDataset(saved.id);
+        }
+      }
+      renderModuleExecution(output);
+      setStatus(`${id.toUpperCase()} completado`,"#16794b");
+      $("moduleConfig").classList.add("hidden");
+      if(id!=="graphbuild") wizardState=null;
+    }catch(err){
+      resultBox.innerHTML=`<div class="alert error">No fue posible ejecutar ${escapeHtml(id.toUpperCase())}: ${escapeHtml(err.message)}</div>`;
+      setStatus(`Error ${id.toUpperCase()}`,"#b33b3b");
+    }
+  }
+
+  function renderModuleExecution(output){
+    const box=$("moduleExecutionResult"), result=output.result||{};
+    let content=`<div class="alert success">${escapeHtml(output.module)} completed successfully.</div>`;
+    if(output.result_kind==="image" && output.output_url){
+      const base=(window.MEQATEC_API_URL||"http://127.0.0.1:8000").replace(/\/$/,"");
+      content+=`<figure class="graphbuild-figure"><img class="graphbuild-image" src="${base}${escapeHtml(output.output_url)}?t=${Date.now()}" alt="${escapeHtml(output.module||"MEQATEC")} plot"><figcaption>${escapeHtml(output.module||"GRAPHBUILD")} output</figcaption></figure><p><a class="btn btn-light" href="${base}${escapeHtml(output.output_url)}" download target="_blank" rel="noopener">Download figure</a></p>`;
+      if(output.numeric_conversion?.converted_columns?.length){
+        const details=output.numeric_conversion.details||{};
+        const unitWarnings=Object.entries(details).filter(([,v])=>v?.unit_warning).map(([col,v])=>`${col}: ${v.unit_warning}`);
+        const qualityFlags=Object.entries(details).filter(([,v])=>Number(v?.quality_flags_replaced_by_nan||0)>0).map(([col,v])=>`${col}: ${v.quality_flags_replaced_by_nan} valor(es) de control (${(v.quality_flag_examples||[]).join(", ")}) reemplazado(s) por NaN.`);
+        content+=`<div class="alert info">Preparación pandas: conversión numérica aplicada sobre una copia a ${output.numeric_conversion.converted_columns.map(escapeHtml).join(", ")}. El dataset original permanece intacto.</div>`;
+        if(qualityFlags.length) content+=`<div class="alert info"><strong>Indicadores de calidad detectados:</strong><ul>${qualityFlags.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul><p>Estos registros no se grafican; se conservaron como ausentes en la copia de trabajo.</p></div>`;
+        if(unitWarnings.length) content+=`<div class="alert info"><strong>Revisión de unidades:</strong><ul>${unitWarnings.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul></div>`;
+      }
+    } else {
+      const headers=Array.isArray(result.headers)?result.headers:(Array.isArray(result.columns)?result.columns:null);
+      const rows=Array.isArray(result.rows)?result.rows:null;
+      const isTable=result.kind==="dataframe" || (headers && rows);
+      if(isTable){
+        const tableRows=rows.map(row=>Array.isArray(row)?row:headers.map(h=>row?.[h]??""));
+        const shape=result.shape||[rows.length,headers.length];
+        content+=`<h3>Processed dataset</h3><p class="table-caption">Result: ${shape[0]} rows × ${shape[1]} columns. Showing up to 30 rows.</p>`;
+        content+=renderTable(headers,tableRows.slice(0,30),"module-table");
+        if(output.module==="MIX_IMPUTED" || output.module==="mix_imputed"){
+          const sourceForComparison=output._sourceParsed||latestParsed;
+          const original=sourceForComparison?.data||[];
+          const originalHeaders=sourceForComparison?.headers||[];
+          const timeKey=originalHeaders.find(h=>/^time$|date|fecha|datetime/i.test(h));
+          const stationKey=originalHeaders.find(h=>/^station$|^site$|^location$/i.test(h));
+          const requested=wizardState?.values?.variables_to_impute||[];
+          const vars=requested.length?requested:headers.filter(h=>!["time","station","latitude","longitude","observed"].includes(String(h).toLowerCase()));
+          const asObject=row=>Array.isArray(row)?Object.fromEntries(headers.map((h,i)=>[h,row[i]])):row;
+          const keyOf=row=>{const obj=asObject(row);return [timeKey?String(obj?.[timeKey]??""):"",stationKey?String(obj?.[stationKey]??""):""].join("|");};
+          const originalMap=new Map(original.map(row=>[keyOf(row),row]));
+          const stats=vars.filter(v=>headers.includes(v)).map(v=>{
+            let beforeMissing=0, afterMissing=0, newlyFilled=0, addedRowsFilled=0;
+            for(const row of original){if(row[v]===null||row[v]===undefined||String(row[v]).trim()==="") beforeMissing++;}
+            for(const rawRow of rows){
+              const row=asObject(rawRow);
+              const value=row?.[v];
+              const missing=value===null||value===undefined||String(value).trim()==="";
+              if(missing) afterMissing++;
+              if(!timeKey || !stationKey) continue;
+              const source=originalMap.get(keyOf(row));
+              const before=source?.[v];
+              const wasMissing=before===null||before===undefined||String(before).trim()==="";
+              if(!missing && !source) addedRowsFilled++;
+              else if(!missing && wasMissing) newlyFilled++;
+            }
+            return [v,beforeMissing,newlyFilled,addedRowsFilled,afterMissing];
+          });
+          const totals=stats.reduce((a,r)=>{a.before+=r[1];a.filled+=r[2]+r[3];a.remaining+=r[4];return a;},{before:0,filled:0,remaining:0});
+          content+=`<h3>Imputation change summary</h3><p class="table-caption">Counts are calculated by comparing the uploaded dataset with the returned result. Newly filled values on matching time–station records are separated from filled values in newly generated grid rows.</p>`;
+          content+=renderTable(["Variable","Missing before","Filled in existing records","Filled in added records","Missing after"],stats);
+          content+=`<div class="metric-grid"><div class="metric"><span>Missing before</span><strong>${totals.before}</strong></div><div class="metric"><span>Values filled</span><strong>${totals.filled}</strong></div><div class="metric"><span>Missing after</span><strong>${totals.remaining}</strong></div><div class="metric"><span>Rows before / after</span><strong>${original.length} / ${rows.length}</strong></div></div>`;
+          if(!timeKey || !stationKey) content+=`<p class="footer-note">A reliable row-level comparison requires matching time and station columns; the dataset table is shown, but imputation counts are not inferred without those keys.</p>`;
+        }
+      } else {
+        content+=`<pre class="report-box">${escapeHtml(JSON.stringify(result,null,2))}</pre>`;
+      }
+    }
+    if(output.module==="GRAPHBUILD" && wizardState?.id==="graphbuild"){
+      content+=`<div class="module-actions"><button class="btn btn-light" id="editGraphbuildAfterRun" type="button">Edit GRAPHBUILD parameters and run again</button></div>`;
+    }
+    box.innerHTML=content;
+    const editGraphbuild=$("editGraphbuildAfterRun");
+    if(editGraphbuild) editGraphbuild.addEventListener("click",()=>{
+      wizardState.step=0;
+      $("moduleConfig").classList.remove("hidden");
+      renderModuleWizard();
+      $("moduleConfig").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    box.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  async function runStadvAutomatically(parsed){
+    latestParsed=parsed;
+    showWorkflowPanels();
+    renderModuleRecommendations({});
+    $("stadvBadge").textContent="EJECUTANDO";
+    $("stadvMessage").className="alert info";
+    $("stadvMessage").textContent="Dataset preparado. Enviando el DataFrame validado al motor STADV…";
+    $("temporalFindings").innerHTML='<div class="empty">Assessment temporal en curso…</div>';
+    $("modulesBadge").textContent="EN ESPERA";
+    $("modulesMessage").textContent="Las recomendaciones se habilitarán al terminar STADV.";
+    $("moduleCards").innerHTML="";
+    setStatus("Ejecutando STADV","#1c7890");
+    try{
+      // Configuración del backend:
+      // Para pruebas locales se utiliza http://127.0.0.1:8000.
+      // Al publicar el dashboard, reemplaza esta dirección por la URL HTTPS
+      // del backend privado de MEQATEC (por ejemplo, https://api.tu-dominio.tld).
+      const API_BASE_URL = window.MEQATEC_API_URL || "http://127.0.0.1:8000";
+      const response=await fetch(`${API_BASE_URL.replace(/\/$/, "")}/api/stadv`,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({headers:parsed.headers,rows:parsed.data,prepared_dtypes:datasetRegistry.get(activeDatasetId)?.preparationReport?.dtypes||{}})
+      });
+      const payload=await response.json();
+      if(!response.ok) throw new Error(payload.detail||`Error del servicio STADV (${response.status}).`);
+      renderStadvResult(payload);
+    }catch(err){
+      displayStadvError(`No fue posible conectar con el motor STADV: ${err.message}. Inicia el servicio local MEQATEC API y vuelve a cargar el dataset.`);
+    }
+  }
+
+
+  function selectedPreparationActions(){
+    const actions={};
+    document.querySelectorAll("[data-prep-column]").forEach(select=>{
+      actions[select.dataset.prepColumn]=select.value;
+    });
+    return actions;
+  }
+
+  function renderPreparationInspection(result){
+    latestPreparationInspection=result;
+    $("preparationPanel").classList.remove("hidden");
+    $("preparationBadge").textContent="INSPECTION COMPLETED";
+    $("preparationMessage").className="alert success";
+    $("preparationMessage").textContent=`Inspección completada: ${result.shape[0]} filas × ${result.shape[1]} columnas. Se detectaron ${result.duplicate_rows} filas duplicadas exactas; no se eliminarán automáticamente.`;
+    const rows=result.columns.map(col=>{
+      const opts=[
+        ["keep","Conservar original"],
+        ["numeric","Convertir a numérica"],
+        ["datetime","Convertir a fecha/hora"],
+        ["category","Tratar como categórica"],
+        ["standard_scaler","Normalizar · StandardScaler"],
+        ["minmax_scaler","Normalizar · MinMaxScaler"]
+      ];
+      const selected="keep";
+      const select=`<select data-prep-column="${escapeHtml(col.column)}">${opts.map(([v,l])=>`<option value="${v}" ${v===selected?"selected":""}>${l}</option>`).join("")}</select>`;
+      const details=[
+        col.reason,
+        col.invalid_count?`Valores no interpretables: ${col.invalid_count} (${(col.invalid_examples||[]).join(", ")})`:"",
+        col.ambiguous_date_count?`Fechas numéricas ambiguas: ${col.ambiguous_date_count} (${(col.ambiguous_date_examples||[]).join(", ")})`:"",
+        col.suffixes?.length?`Sufijos detectados: ${col.suffixes.join(", ")}`:"",
+        `Valores numéricos: ${col.numeric_parseable??0}; indicadores de calidad/ausencia: ${col.quality_flags??0}`
+      ].filter(Boolean).join(" · ");
+      return `<tr><td><strong>${escapeHtml(col.column)}</strong></td><td>${escapeHtml(col.detected_type)}</td><td>${col.numeric_parseable??0}</td><td>${col.quality_flags??0}</td><td>${col.invalid_count??0}</td><td>${select}</td><td>${escapeHtml(details)}</td></tr>`;
+    });
+    $("preparationTable").innerHTML=`<table><thead><tr><th>Columna</th><th>Naturaleza detectada</th><th>Numéricos</th><th>Indicadores ausentes/calidad</th><th>No interpretables</th><th>Acción autorizable</th><th>Observaciones</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    $("preparationSummary").className="alert info";
+    $("preparationSummary").textContent="La inspección no transforma los valores. Todas las columnas comienzan en “Conservar original”. Selecciona individualmente qué columnas convertir, categorizar o normalizar y autoriza la preparación. Las variables categóricas e identificadores se conservan por defecto; las filas duplicadas y los valores ausentes no se eliminan.";
+    $("applyPreparationBtn").disabled=false;
+    $("preparationResult").classList.add("hidden");
+  }
+
+  async function runPreparationInspection(parsed){
+    latestParsed=parsed;
+    $("preparationPanel").classList.remove("hidden");
+    $("preparationBadge").textContent="INSPECTING";
+    $("preparationMessage").className="alert info";
+    $("preparationMessage").textContent="Inspeccionando columnas, fechas, variables numéricas, coordenadas, categorías y valores de calidad…";
+    $("preparationTable").innerHTML='<div class="empty">Inspección en curso…</div>';
+    $("applyPreparationBtn").disabled=true;
+    $("stadvPanel").classList.add("hidden");
+    $("modulesPanel").classList.add("hidden");
+    const API_BASE_URL=window.MEQATEC_API_URL||"http://127.0.0.1:8000";
+    try{
+      const response=await fetch(`${API_BASE_URL.replace(/\/$/,"")}/api/dataset/inspect`,{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({headers:parsed.headers,rows:parsed.data,prepared_dtypes:datasetRegistry.get(activeDatasetId)?.preparationReport?.dtypes||{}})
+      });
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.detail||`Error de inspección (${response.status})`);
+      renderPreparationInspection(result);
+      setStatus("Dataset inspected — preparation required","#1c7890");
+    }catch(err){
+      $("preparationBadge").textContent="ERROR";
+      $("preparationMessage").className="alert error";
+      $("preparationMessage").textContent=`No fue posible inspeccionar el dataset: ${err.message}. Verifica que el backend v1.10 esté activo.`;
+      setStatus("Dataset inspection unavailable","#b33b3b");
+    }
+  }
+
+  async function applyDatasetPreparation(){
+    if(!latestParsed || preparationBusy) return;
+    preparationBusy=true;
+    const button=$("applyPreparationBtn");
+    button.disabled=true;
+    $("preparationResult").classList.remove("hidden");
+    $("preparationResult").innerHTML='<div class="alert info">Preparando una copia pandas del dataset…</div>';
+    const item=datasetRegistry.get(activeDatasetId);
+    const source=item?.originalParsed || item?.parsed || latestParsed;
+    const actions=selectedPreparationActions();
+    const dayfirst=$("dateOrderSelect").value==="true";
+    const API_BASE_URL=window.MEQATEC_API_URL||"http://127.0.0.1:8000";
+    try{
+      const response=await fetch(`${API_BASE_URL.replace(/\/$/,"")}/api/dataset/prepare`,{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({headers:source.headers,rows:source.data,actions,dayfirst})
+      });
+      const result=await response.json();
+      if(!response.ok){
+        const detail=result.detail;
+        const msg=typeof detail==="string"?detail:(detail?.message||JSON.stringify(detail));
+        throw new Error(msg);
+      }
+      const prepared={headers:result.headers,data:result.rows,headerIssues:[],blankRows:0};
+      if(item){
+        item.preparedParsed=prepared;
+        item.preparationReport=result;
+      }
+      const savedPrepared=await saveWorkspaceDataset(
+        `Prepared_${item?.file?.name||"dataset"}`,prepared,"prepared",item?.id||null,
+        result.dtypes||{}, {module:"DATASET_PREPARATION",actions,dayfirst}
+      );
+      addWorkspaceItem(savedPrepared,prepared,{name:savedPrepared.name,type:"workspace",size:0},{
+        preparedParsed:prepared,preparationReport:{...result,dtypes:result.dtypes||{}}
+      });
+      latestParsed=prepared;
+      $("preparationBadge").textContent="PREPARED";
+      $("preparationMessage").className="alert success";
+      $("preparationMessage").textContent="Dataset preparado correctamente en pandas. Se conserva el archivo original y no se eliminaron filas.";
+      const reportRows=(result.report||[]).map(x=>[
+        x.column,x.action,x.before_dtype,x.after_dtype,
+        [x.quality_flags_to_missing??0,x.invalid_values_to_missing?`Textos no interpretables: ${x.invalid_values_to_missing}`:null,x.invalid_dates_to_nat?`Fechas inválidas: ${x.invalid_dates_to_nat}`:null].filter(v=>v!==null).join(" · ")||"—",
+        [...(x.unit_suffixes||[]),...(x.invalid_value_examples||[]),...(x.invalid_date_examples||[])].join(", ")||"—",
+        x.out_of_range??"—"
+      ]);
+      $("preparationResult").innerHTML=
+        `<div class="alert success">Preparación autorizada y completada. ${result.shape[0]} filas × ${result.shape[1]} columnas; filas eliminadas: ${result.rows_removed}.</div>`+
+        renderTable(["Columna","Acción","Tipo anterior","Tipo preparado","Indicadores convertidos a ausentes","Sufijos/unidades","Fuera de rango"],reportRows)+
+        `<div class="alert info">Los indicadores de calidad y textos no interpretables se representaron como ausentes únicamente en la copia preparada, bajo las acciones que autorizaste. Las fechas inválidas también se reportan como NaT. No se eliminaron filas. Los sufijos se informan; la conversión no hace equivalencia ni conversión de unidades.</div>`;
+      // Preview and STADV now use the prepared pandas-compatible frame.
+      renderData(prepared,true);
+      $("stadvPanel").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(err){
+      $("preparationBadge").textContent="REVIEW REQUIRED";
+      $("preparationMessage").className="alert error";
+      $("preparationMessage").textContent=`No se completó la preparación: ${err.message}`;
+      $("preparationResult").innerHTML=`<div class="alert error">${escapeHtml(err.message)}</div>`;
+      button.disabled=false;
+    }finally{
+      preparationBusy=false;
+    }
+  }
+
+  function renderData(parsed, prepared=false){
+    const {headers,data}=parsed;
+    if(!headers.length) throw new Error("No columns were detected.");
+
+    // A structurally empty column (e.g. an unnamed CSV field) is not counted
+    // as ordinary missing data; it is reported separately as a structural issue.
+    const emptyColumns=headers.filter(h=>data.every(row=>isMissing(row[h])));
+    const dataBearingHeaders=headers.filter(h=>!emptyColumns.includes(h));
+    const missing=data.reduce((sum,row)=>sum+dataBearingHeaders.filter(h=>isMissing(row[h])).length,0);
+    const signatures=new Set(); let duplicates=0;
+    for(const row of data){
+      const sig=JSON.stringify(headers.map(h=>row[h]??""));
+      if(signatures.has(sig)) duplicates++; else signatures.add(sig);
+    }
+
+    $("rowMetric").textContent=data.length.toLocaleString("es-CL");
+    $("colMetric").textContent=headers.length.toLocaleString("es-CL");
+    $("missingMetric").textContent=missing.toLocaleString("es-CL");
+    $("duplicateMetric").textContent=duplicates.toLocaleString("es-CL");
+
+    const structural=[];
+    if(parsed.blankRows) structural.push(`${parsed.blankRows} fila(s) completamente vacía(s) detectadas y excluidas de la vista tabular; no se modifica el archivo original.`);
+    if(emptyColumns.length) structural.push(`Columna(s) completamente vacía(s): ${emptyColumns.join(", ")}. Se informan como problema estructural y no se contabilizan como valores ausentes de las variables con datos.`);
+    if(parsed.headerIssues?.length) structural.push(...parsed.headerIssues);
+    const alertBox=$("structuralAlerts");
+    if(structural.length){
+      alertBox.textContent=structural.join(" ");
+      alertBox.classList.remove("hidden");
+    } else {
+      alertBox.classList.add("hidden");
+    }
+
+    const preview=data.slice(0,15);
+    let table=`<table><thead><tr><th>#</th>${headers.map(h=>`<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>`;
+    preview.forEach((row,i)=>{
+      table+=`<tr><td>${i+1}</td>${headers.map(h=>`<td title="${escapeHtml(row[h])}">${escapeHtml(row[h]??"") || '<span style="color:#a0acb5">—</span>'}</td>`).join("")}</tr>`;
+    });
+    table+="</tbody></table>";
+    $("tableWrap").innerHTML=table;
+
+    let schema=`<table><thead><tr><th>Variable</th><th>Tipo preliminar</th><th>No ausentes</th><th>Ausentes</th><th>Valores distintos</th><th>Observaciones de formato</th></tr></thead><tbody>`;
+    headers.forEach(h=>{
+      const vals=data.map(r=>r[h]), summary=summarizeColumn(vals);
+      schema+=`<tr><td><strong>${escapeHtml(h)}</strong></td><td><span class="type-pill">${escapeHtml(summary.type)}</span></td><td>${summary.valid}</td><td>${summary.missing}</td><td>${summary.unique.toLocaleString("es-CL")}</td><td>${escapeHtml(summary.hints.join("; ") || "Sin observaciones preliminares")}</td></tr>`;
+    });
+    schema+="</tbody></table>";
+    $("schemaWrap").innerHTML=schema;
+    $("previewPanel").classList.remove("hidden");
+    $("previewPanel").scrollIntoView({behavior:"smooth",block:"start"});
+    if(prepared) runStadvAutomatically(parsed);
+    else runPreparationInspection(parsed);
+  }
+  function setFileInfo(file){
+    $("fileName").textContent=file.name;
+    $("fileSub").textContent=`${formatBytes(file.size)} · ${file.type || "Tipo de archivo no declarado"}`;
+    $("fileInfo").classList.remove("hidden");
+  }
+  function headerToken(value){
+    return String(value??"").trim().toLocaleLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+      .replace(/__\d+$|_\d+$/,"")
+      .replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"");
+  }
+
+  function repeatedHeaderPeriod(rawHeaders){
+    const tokens=rawHeaders.map(headerToken);
+    const nonEmpty=tokens.filter(Boolean);
+    if(nonEmpty.length<6) return null;
+    let best=null;
+    const maxPeriod=Math.floor(tokens.length/2);
+    for(let period=3;period<=maxPeriod;period++){
+      const cycles=Math.floor(tokens.length/period);
+      if(cycles<2) continue;
+      let compared=0, matches=0;
+      for(let i=period;i<tokens.length;i++){
+        if(!tokens[i] && !tokens[i%period]) continue;
+        compared++;
+        if(tokens[i]===tokens[i%period]) matches++;
+      }
+      const ratio=compared?matches/compared:0;
+      const base=tokens.slice(0,period);
+      const uniqueBase=new Set(base.filter(Boolean));
+      const repeatedFields=base.filter(Boolean).filter(t=>tokens.slice(period).includes(t)).length;
+      if(ratio>=0.82 && uniqueBase.size>=3 && repeatedFields>=2){
+        const score=ratio*1000+cycles*10-period;
+        if(!best||score>best.score) best={period,ratio,cycles,score};
+      }
+    }
+    return best;
+  }
+
+  function parseExcelHeaderCandidate(matrix,rowIndex){
+    const rawHeaders=(matrix[rowIndex]||[]).map(v=>String(v??"").trim());
+    while(rawHeaders.length && rawHeaders[rawHeaders.length-1]==="") rawHeaders.pop();
+    const periodInfo=repeatedHeaderPeriod(rawHeaders);
+    if(periodInfo){
+      const period=periodInfo.period;
+      const baseHeaders=rawHeaders.slice(0,period);
+      const offsets=baseHeaders.map((value,index)=>({value,index})).filter(x=>x.value!=="");
+      const firstHeaderInfo=inspectHeaders(offsets.map(x=>x.value));
+      const headers=firstHeaderInfo.headers;
+      const data=[];
+      let emptyBlockRows=0;
+      for(let r=rowIndex+1;r<matrix.length;r++){
+        const row=matrix[r]||[];
+        for(let start=0;start<rawHeaders.length;start+=period){
+          const blockValues=offsets.map(x=>row[start+x.index]??"");
+          if(!blockValues.some(v=>!isMissing(v))) { emptyBlockRows++; continue; }
+          const record={};
+          headers.forEach((h,i)=>record[h]=blockValues[i]);
+          data.push(record);
+        }
+      }
+      if(data.length){
+        return {
+          parsed:{headers,data,headerIssues:firstHeaderInfo.issues,blankRows:emptyBlockRows},
+          repeatedBlocks:true,blockWidth:period,blockCount:Math.ceil(rawHeaders.length/period),
+          repetitionRatio:periodInfo.ratio
+        };
+      }
+    }
+    const standard=normalizeRows(matrix.slice(rowIndex));
+    return {parsed:standard,repeatedBlocks:false,blockWidth:null,blockCount:1,repetitionRatio:0};
+  }
+
+  function parseExcelWorksheet(workbookObject, sheetIndex){
+    const sheetName=workbookObject.SheetNames[sheetIndex];
+    const sheet=workbookObject.Sheets[sheetName];
+    const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,defval:"",raw:false});
+    const aliases=[
+      ["time","date","datetime","fecha","fecha_muestreo","timestamp","sample_date"],
+      ["station","station_id","station_name","estacion","codigo_estacion","id_estacion","sitio"],
+      ["latitude","lat","latitud"],
+      ["longitude","lon","long","longitud"]
+    ];
+    let best=null;
+    const scanLimit=Math.min(matrix.length,100);
+    for(let rowIndex=0;rowIndex<scanLimit;rowIndex++){
+      const row=matrix[rowIndex]||[];
+      const cells=row.map(v=>String(v??"").trim());
+      const nonEmpty=cells.filter(Boolean);
+      if(nonEmpty.length<2) continue;
+      const lowered=nonEmpty.map(headerToken);
+      const matched=aliases.reduce((n,group)=>n+(lowered.some(v=>group.includes(v))?1:0),0);
+      const candidate=parseExcelHeaderCandidate(matrix,rowIndex);
+      if(candidate.parsed.headers.length<2 || candidate.parsed.data.length<1) continue;
+      const width=candidate.parsed.headers.length;
+      const score=matched*100000+(candidate.repeatedBlocks?250000:0)+width*100+
+        Math.min(candidate.parsed.data.length,10000)-rowIndex*2;
+      if(!best||score>best.score){
+        best={...candidate,rowIndex,score,matched,sheetName};
+      }
+    }
+    return best;
+  }
+  function detectBestExcelWorksheet(workbookObject){
+    const candidates=[];
+    workbookObject.SheetNames.forEach((name,index)=>{
+      const candidate=parseExcelWorksheet(workbookObject,index);
+      if(!candidate) return;
+      const metaName=/^(info|information|metadata|readme|about|contents?)$/i.test(String(name).trim());
+      candidate.score += metaName ? -50000 : 0;
+      candidate.index=index;
+      candidate.sheetName=name;
+      candidates.push(candidate);
+    });
+    if(!candidates.length) throw new Error("No se encontró una tabla con encabezados y filas de datos en las hojas del libro Excel.");
+
+    // If several worksheets share the same repeated horizontal schema, combine
+    // them vertically. This supports annual/monthly workbooks without naming
+    // specific sheets, years, stations, localities or variables.
+    const groups=new Map();
+    for(const candidate of candidates.filter(x=>x.repeatedBlocks)){
+      const signature=candidate.parsed.headers.map(headerToken).join("|");
+      if(!groups.has(signature)) groups.set(signature,[]);
+      groups.get(signature).push(candidate);
+    }
+    const compatible=[...groups.values()]
+      .filter(group=>group.length>=2)
+      .sort((a,b)=>{
+        const score=group=>group.length*100000+group.reduce((n,x)=>n+x.parsed.data.length,0);
+        return score(b)-score(a);
+      })[0];
+
+    if(compatible){
+      const first=compatible[0];
+      const headers=[...first.parsed.headers];
+      let sourceSheetColumn="source_sheet";
+      let suffix=2;
+      while(headers.some(h=>headerToken(h)===headerToken(sourceSheetColumn))){
+        sourceSheetColumn=`source_sheet_${suffix++}`;
+      }
+      const merged=[];
+      for(const candidate of compatible){
+        const sourceHeaders=candidate.parsed.headers;
+        candidate.parsed.data.forEach(row=>{
+          const record={};
+          headers.forEach((header,i)=>record[header]=row[sourceHeaders[i]]??"");
+          record[sourceSheetColumn]=candidate.sheetName;
+          merged.push(record);
+        });
+      }
+      const best=compatible.slice().sort((a,b)=>b.score-a.score)[0];
+      return {
+        parsed:{
+          headers:[...headers,sourceSheetColumn],
+          data:merged,
+          headerIssues:[],
+          blankRows:compatible.reduce((n,x)=>n+(x.parsed.blankRows||0),0)
+        },
+        repeatedBlocks:true,
+        blockWidth:first.blockWidth,
+        blockCount:first.blockCount,
+        repetitionRatio:first.repetitionRatio,
+        combinedSheets:compatible.map(x=>x.sheetName),
+        rowIndex:best.rowIndex,
+        index:best.index,
+        sheetName:`${compatible.length} compatible worksheets combined`,
+        score:compatible.reduce((n,x)=>n+x.score,0)
+      };
+    }
+
+    return candidates.sort((a,b)=>b.score-a.score)[0];
+  }
+
+  async function handleFile(file){
+    const ext=file.name.split(".").pop().toLowerCase();
+    try{
+      let parsed=null, fileWorkbook=null, fileRawText=null;
+      if(["csv","txt","tsv"].includes(ext)){
+        fileRawText=await file.text();
+        const sep=ext==="tsv"?"\t":detectDelimiter(fileRawText);
+        parsed=normalizeRows(parseDelimited(fileRawText,sep));
+      } else if(ext==="json"){
+        const json=JSON.parse(await file.text());
+        let rows=Array.isArray(json)?json:(Array.isArray(json.data)?json.data:null);
+        if(!rows || !rows.length || typeof rows[0]!=="object" || Array.isArray(rows[0])) throw new Error("El JSON debe contener un arreglo de objetos o una propiedad data con un arreglo de objetos.");
+        const headers=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+        parsed={headers,data:rows.map(r=>Object.fromEntries(headers.map(h=>[h,r[h]??""])))};
+      } else if(["xlsx","xls","ods"].includes(ext)){
+        if(typeof XLSX==="undefined") throw new Error("No está disponible el lector de hojas de cálculo.");
+        fileWorkbook=XLSX.read(await file.arrayBuffer(),{type:"array",cellDates:false});
+        if(!fileWorkbook.SheetNames.length) throw new Error("El libro no contiene hojas.");
+        const detected=detectBestExcelWorksheet(fileWorkbook);
+        parsed=detected.parsed;
+        await registerDataset(file,parsed,{workbook:fileWorkbook,rawText:fileRawText,sheetIndex:detected.index});
+        const structure=detected.repeatedBlocks
+          ? ` Reconstructed repeated horizontal blocks (width ${detected.blockWidth})${detected.combinedSheets?.length?` and combined ${detected.combinedSheets.length} compatible worksheets`:""}.`
+          : "";
+        showMessage(`Excel table detected in sheet "${detected.sheetName}" (header row ${detected.rowIndex+1}): ${parsed.data.length.toLocaleString("en-US")} records × ${parsed.headers.length} fields.${structure} You can change the worksheet if needed.`,"success");
+        return;
+      } else throw new Error("Formato no admitido. Usa CSV, TSV, TXT, XLSX, XLS, ODS o JSON.");
+      if(!parsed.headers.length || !parsed.data.length) throw new Error("El archivo no contiene una tabla con encabezados y filas de datos.");
+      await registerDataset(file,parsed,{workbook:fileWorkbook,rawText:fileRawText});
+      showMessage(`${file.name} leído correctamente: ${parsed.data.length.toLocaleString("es-CL")} filas y ${parsed.headers.length} columnas.`,"success");
+    }catch(err){
+      showMessage(`${file.name}: ${err.message||"No fue posible leer el archivo."}`,"error");
+    }
+  }
+  async function parseExcelSheet(index){
+    try{
+      const detected=parseExcelWorksheet(workbook,index);
+      if(!detected) throw new Error("No se encontró una tabla válida en esta hoja.");
+      const sheetName=workbook.SheetNames[index];
+      const parsed=detected.parsed;
+      const item=datasetRegistry.get(activeDatasetId);
+      if(item){
+        const saved=await saveWorkspaceDataset(`${item.file.name} · ${sheetName}`,parsed,"original",null,{}, {sheet:sheetName,header_row:detected.rowIndex+1,repeated_blocks:detected.repeatedBlocks||false});
+        addWorkspaceItem(saved,parsed,{name:saved.name,type:"workspace",size:0},{workbook,sheetIndex:index});
+        activateDataset(saved.id);
+      } else renderData(parsed);
+      const structure=detected.repeatedBlocks?` · ${detected.blockCount} repeated horizontal blocks reconstructed`:"";
+      showMessage(`Sheet "${sheetName}" read: header row ${detected.rowIndex+1}, ${parsed.data.length} rows × ${parsed.headers.length} columns${structure}.`,"success");
+    }catch(err){showMessage(err.message||"No fue posible leer esta hoja.","error");}
+  }
+  drop.addEventListener("click",()=>input.click());
+  drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();input.click();}});
+  input.addEventListener("change",async e=>{
+    const files=[...(e.target.files||[])];
+    for(const file of files) await handleFile(file);
+    input.value="";
+    if(activeDatasetId) activateDataset(activeDatasetId);
+  });
+  drop.addEventListener("dragover",e=>{e.preventDefault();drop.classList.add("drag");});
+  drop.addEventListener("dragleave",()=>drop.classList.remove("drag"));
+  drop.addEventListener("drop",async e=>{e.preventDefault();drop.classList.remove("drag");for(const file of [...(e.dataTransfer.files||[])]) await handleFile(file);if(activeDatasetId)activateDataset(activeDatasetId);});
+  $("clearBtn").addEventListener("click",async()=>{
+    if(!confirm("This will permanently delete all datasets currently stored in the MEQATEC workspace. Continue?")) return;
+    const ids=[...datasetRegistry.keys()];
+    for(const id of ids){
+      try{await apiRequest(`/api/workspace/datasets/${id}`,{method:"DELETE"});}
+      catch(err){console.warn("Dataset delete failed",id,err.message);}
+    }
+    reset();
+  });
+  $("datasetSelect").addEventListener("change",e=>activateDataset(e.target.value));
+  $("applyMappingBtn").addEventListener("click",applyDatasetMapping);
+  $("removeDatasetBtn").addEventListener("click",async()=>{
+    if(!activeDatasetId)return;
+    const id=activeDatasetId;
+    try{await apiRequest(`/api/workspace/datasets/${id}`,{method:"DELETE"});}
+    catch(err){showMessage(`No se pudo eliminar el dataset persistido: ${err.message}`,"error");return;}
+    datasetRegistry.delete(id);
+    const next=[...datasetRegistry.keys()][0];
+    if(next) activateDataset(next); else reset();
+  });
+  document.querySelectorAll("[data-nav]").forEach(item=>item.addEventListener("click",()=>{
+    const target={upload:"dropzone",preparation:"preparationPanel",stadv:"stadvPanel",modules:"modulesPanel"}[item.dataset.nav];
+    if(target && !$(target).classList.contains("hidden")) $(target).scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  $("sheetSelect").addEventListener("change",e=>parseExcelSheet(Number(e.target.value)));
+  $("applyPreparationBtn").addEventListener("click",applyDatasetPreparation);
+  $("reinspectPreparationBtn").addEventListener("click",()=>{const item=datasetRegistry.get(activeDatasetId); if(item) runPreparationInspection(item.originalParsed||item.parsed);});
+  $("parseBtn").addEventListener("click",()=>{
+    try{
+      const selected=$("delimiterSelect").value;
+      const sep=selected==="auto"?detectDelimiter(rawText):selected;
+      const parsed=normalizeRows(parseDelimited(rawText,sep));
+      const item=datasetRegistry.get(activeDatasetId); if(item){item.parsed=parsed;item.originalParsed=parsed;item.standardizedParsed=null;item.mapping=null;item.preparedParsed=null;item.preparationReport=null;}
+      if(item) activateDataset(activeDatasetId); else renderData(parsed);
+      refreshDatasetManager();
+      showMessage(`Dataset reinterpretado con separador ${sep==="\t"?"tabulación":sep}.`,"success");
+    }catch(err){showMessage(err.message,"error");}
+  });
+  document.querySelectorAll("[data-download-format]").forEach(button=>button.addEventListener("click",()=>{
+    if(!activeDatasetId)return;
+    window.open(`${API_BASE_URL()}/api/workspace/datasets/${activeDatasetId}/download?format=${button.dataset.downloadFormat}`,"_blank","noopener");
+  }));
+  // English is the default interface language; Spanish can be selected at any time.
+  const ES_TO_EN = {
+    "Espacio de trabajo ambiental / Ingreso de datos":"Environmental workspace / Data intake",
+    "Ingreso de datos":"Data intake",
+    "Carga tu dataset. MEQATEC lo enviará al backend privado para ejecutar STADV y habilitar las API de los módulos Environment. Las recomendaciones orientan la selección; cada ejecución requiere tu autorización.":"Upload your dataset. MEQATEC sends it to the private backend to run STADV and enable the Environment module APIs. Recommendations guide selection; every execution requires your authorization.",
+    "01 · Espacio de trabajo de datasets":"01 · Dataset workspace",
+    "Añade múltiples archivos. Cada dataset se conserva por separado y puede seleccionarse como fuente de análisis o como segundo dataset de INTEGRATION.":"Add multiple files. Each dataset is stored separately and can be selected as an analysis source or as the second INTEGRATION dataset.",
+    "FLUJO AUTOMÁTICO":"AUTOMATED WORKFLOW",
+    "Arrastra uno o varios datasets aquí":"Drag one or more datasets here",
+    "o selecciona un archivo desde tu equipo":"or select files from your computer",
+    "Añadir dataset(s)":"Add dataset(s)",
+    "Quitar todos":"Remove all",
+    "Formatos admitidos: CSV, TSV, TXT delimitado, XLSX, XLS, ODS y JSON. Puedes cargar varios archivos a la vez.":"Supported formats: CSV, TSV, delimited TXT, XLSX, XLS, ODS and JSON. Multiple files can be uploaded at once.",
+    "Procesamiento científico en backend privado":"Scientific processing in private backend",
+    "El motor científico se ejecuta exclusivamente en el backend privado de MEQATEC.":"The scientific engine runs exclusively in the private MEQATEC backend.",
+    "La wheel de MEQATEC no se distribuye desde esta interfaz ni se descarga desde el navegador. Su instalación y ejecución corresponden al entorno Python protegido del servidor.":"The MEQATEC wheel is not distributed through this interface or downloaded by the browser. Installation and execution take place in the server's protected Python environment.",
+    "Esperando dataset":"Waiting for dataset",
+    "Selecciona una columna":"Select a column",
+    "No especificar":"Do not specify",
+    "Orden de categorías (opcional; etiquetas separadas por coma)":"Category order (optional; comma-separated labels)",
+    "Generar estadísticas descriptivas":"Generate descriptive statistics",
+    "Columna categórica (opcional)":"Categorical column (optional)",
+    "Tratamiento de la matriz":"Matrix display",
+    "Completa":"Complete",
+    "Mitad":"Half",
+    "Agregación temporal":"Temporal aggregation",
+    "Sin agregación":"No aggregation",
+    "Mensual":"Monthly",
+    "Método":"Method",
+    "Estadístico de agregación":"Aggregation statistic",
+    "Media":"Mean",
+    "Mediana":"Median",
+    "Máximo":"Maximum",
+    "Mínimo":"Minimum",
+    "Máximo desfase (lag)":"Maximum lag",
+    "Nivel de confianza":"Confidence level",
+    "Mostrar tendencia":"Show trend",
+    "Mostrar estaciones":"Show stations",
+    "Mostrar etiquetas de estaciones":"Show station labels",
+    "Mostrar límites de categorías":"Show category boundaries",
+    "Mostrar etiquetas de categorías":"Show category labels",
+    "Resolución de interpolación":"Interpolation resolution",
+    "Transparencia del campo (0–1)":"Field transparency (0–1)",
+    "Radio relativo de interpolación (0.1–3.0)":"Relative interpolation radius (0.1–3.0)",
+    "Número de paneles por fila":"Panels per row",
+    "Título de la figura (opcional)":"Figure title (optional)",
+    "Tipo de gráfico":"Graph type",
+    "Variable(s) a representar":"Variable(s) to plot",
+    "Opciones específicas":"Specific options",
+    "Continuar":"Continue",
+    "Atrás":"Back",
+    "Salir":"Exit",
+    "Revisar parámetros":"Review parameters",
+    "Selecciona columnas reales del dataset. Scatter requiere exactamente dos; correlation y PCA requieren al menos dos.":"Select actual dataset columns. Scatter requires exactly two; correlation and PCA require at least two.",
+    "Este gráfico no requiere parámetros adicionales.":"This graph type requires no additional parameters.",
+    "Dataset externo cargado":"External dataset loaded",
+    "No se pudo cargar el dataset externo.":"Could not load the external dataset.",
+    "Selecciona primero una columna categórica":"Select a categorical column first",
+    "Seleccionar columna categórica":"Select categorical column",
+    "Valores / orden de categorías (autocompletado; editable)":"Category values / order (auto-filled; editable)",
+    "Eliminar tendencia lineal antes de calcular autocorrelación":"Remove linear trend before calculating autocorrelation"
+  };
+  function applyLanguage(lang){
+    const dictionary = lang==="es"
+      ? Object.fromEntries(Object.entries(ES_TO_EN).map(([es,en])=>[en,es]))
+      : ES_TO_EN;
+    document.documentElement.lang=lang;
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    for(const node of nodes){
+      const raw=node.nodeValue, trimmed=raw.trim();
+      if(!trimmed) continue;
+      const translated=dictionary[trimmed];
+      if(translated) node.nodeValue=raw.replace(trimmed,translated);
+    }
+    document.querySelectorAll("input[placeholder],textarea[placeholder]").forEach(el=>{
+      const translated=dictionary[el.placeholder];
+      if(translated) el.placeholder=translated;
+    });
+    try{localStorage.setItem("meqatec_dashboard_language",lang);}catch(_){}
+  }
+  const languageSelect=document.getElementById("languageSelect");
+  const savedLanguage=(()=>{try{return localStorage.getItem("meqatec_dashboard_language")||"en";}catch(_){return "en";}})();
+  if(languageSelect){
+    languageSelect.value=savedLanguage;
+    applyLanguage(savedLanguage);
+    languageSelect.addEventListener("change",()=>applyLanguage(languageSelect.value));
+    const languageObserver=new MutationObserver(()=>applyLanguage(languageSelect.value));
+    languageObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+})();
+</script>
+</body>
+</html>
