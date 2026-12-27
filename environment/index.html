@@ -262,8 +262,10 @@ tr:nth-child(even) td{background:#fbfcfd}
         <span class="step">PRIVATE ENGINE</span>
       </div>
       <div class="alert info">
-        La wheel de MEQATEC no se distribuye desde esta interfaz ni se descarga desde el navegador.
-        Su instalación y ejecución corresponden al entorno Python protegido del servidor.
+        Descarga el componente MASTER de MEQATEC Installerwx para Linux (CPython 3.12) desde el backend oficial.
+      </div>
+      <div class="module-actions">
+        <a class="btn btn-primary" href="https://meqatec-environment-api.onrender.com/downloads/installerwx/master" download="installerwx.cpython-312-x86_64-linux-gnu.so" target="_blank" rel="noopener">Descargar Installerwx MASTER · Linux</a>
       </div>
     </section>
     <div class="footer-note">MEQATEC Environment · Persistent Dataset Workspace → inspect → prepare → STADV → select any saved dataset for module execution.</div>
@@ -276,7 +278,7 @@ tr:nth-child(even) td{background:#fbfcfd}
 (() => {
   const $ = id => document.getElementById(id);
   const input = $("fileInput"), drop = $("dropzone");
-  const API_BASE_URL = () => (window.MEQATEC_API_URL || "http://127.0.0.1:8000").replace(/\/$/,"");
+  const API_BASE_URL = () => (window.MEQATEC_API_URL || "https://meqatec-environment-api.onrender.com").replace(/\/$/,"");
   async function apiRequest(path, options={}) {
     const response = await fetch(`${API_BASE_URL()}${path}`, options);
     const payload = await response.json().catch(()=>({}));
