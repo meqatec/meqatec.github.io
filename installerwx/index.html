@@ -5,45 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MEQATEC DataConverter</title>
 <style>
-*{box-sizing:border-box}
-body{
-    margin:0;min-height:100vh;display:grid;place-items:center;
-    background:#f2f5f9;color:#243447;font-family:Arial,sans-serif
+body {
+    margin:0; min-height:100vh; display:grid; place-items:center;
+    background:#f2f5f9; color:#243447; font-family:Arial,sans-serif;
 }
-.container{
-    width:min(90%,650px);padding:45px 30px;text-align:center;
-    background:white;border-radius:16px;
-    box-shadow:0 8px 30px rgba(0,0,0,.08)
+main {
+    width:min(90%,650px); padding:45px 30px; text-align:center;
+    background:white; border-radius:16px;
 }
-h1{color:#49327e}
-button{
-    margin-top:25px;padding:16px 30px;border:0;border-radius:8px;
-    background:#16838c;color:white;font-size:17px;
-    font-weight:bold;cursor:pointer
+h1 {color:#49327e}
+button {
+    margin-top:25px; padding:16px 30px; border:0;
+    border-radius:8px; background:#16838c; color:white;
+    font-size:17px; font-weight:bold; cursor:pointer;
 }
-button:hover{background:#116c73}
-#status{margin-top:20px;font-size:14px}
 </style>
 </head>
 <body>
-<div class="container">
+<main>
     <h1>MEQATEC DataConverter</h1>
     <p>Installerwx · MEQATEC</p>
-    <button id="launch">MEQATEC DataConverter</button>
-    <div id="status"></div>
-</div>
+    <button onclick="openInstaller()">MEQATEC DataConverter</button>
+    <p id="status"></p>
+</main>
 
 <script>
-const INSTALLERWX_ENDPOINT =
-"https://meqatec-environment-api.onrender.com/downloads/installerwx/master";
-
-document.getElementById("launch").addEventListener("click", () => {
+function openInstaller() {
     document.getElementById("status").textContent =
-        "Conectando con Installerwx...";
-    window.location.href =
-        "installerwx://open?source=" +
-        encodeURIComponent(INSTALLERWX_ENDPOINT);
-});
+        "Abriendo MEQATEC Installerwx...";
+    window.location.href = "installerwx://open";
+}
 </script>
 </body>
 </html>
