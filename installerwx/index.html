@@ -24,25 +24,6 @@ font-size:17px;font-weight:bold;text-decoration:none}
 <p>Installerwx · MEQATEC</p>
 <a class="btn" id="installerwx-button" href="installerwx://open">MEQATEC DataConverter</a>
 </main>
-<script>
-(function () {
-    const button = document.getElementById("installerwx-button");
-    const ua = navigator.userAgent || "";
-    const platform = navigator.userAgentData?.platform ||
-                     navigator.platform || "";
 
-    const windows = /Windows|Win32|Win64/i.test(ua + " " + platform);
-    const chromeOS = /CrOS/i.test(ua);
-
-    if (windows || chromeOS) {
-        button.href =
-          "https://meqatec-environment-api.onrender.com/downloads/installerwx/master/windows";
-        button.removeAttribute("download");
-        button.title = "Descargar Installerwx MASTER Windows";
-    } else {
-        button.href = "installerwx://open";
-    }
-})();
-</script>
 </body>
 </html>
