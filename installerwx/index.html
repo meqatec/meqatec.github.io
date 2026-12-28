@@ -27,8 +27,20 @@ font-size:17px;font-weight:bold;text-decoration:none}
 <script>
 (function () {
     const button = document.getElementById("installerwx-button");
-    if (/Windows/i.test(navigator.userAgent)) {
-        button.href = "https://meqatec-environment-api.onrender.com/downloads/installerwx/master/windows";
+    const ua = navigator.userAgent || "";
+    const platform = navigator.userAgentData?.platform ||
+                     navigator.platform || "";
+
+    const windows = /Windows|Win32|Win64/i.test(ua + " " + platform);
+    const chromeOS = /CrOS/i.test(ua);
+
+    if (windows || chromeOS) {
+        button.href =
+          "https://meqatec-environment-api.onrender.com/downloads/installerwx/master/windows";
+        button.removeAttribute("download");
+        button.title = "Descargar Installerwx MASTER Windows";
+    } else {
+        button.href = "installerwx://open";
     }
 })();
 </script>
