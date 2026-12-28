@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MEQATEC DataConverter</title>
+<title>MEQATEC Installerwx</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;
 background:#f2f5f9;color:#243447;font-family:Arial,sans-serif}
@@ -13,17 +13,37 @@ main{width:min(90%,650px);padding:45px 30px;text-align:center;
 background:white;border-radius:16px}
 h1{color:#49327e}
 .btn{display:inline-block;margin:12px 8px 0;padding:16px 30px;
-border-radius:8px;background:#16838c;color:white;
-font-size:17px;font-weight:bold;text-decoration:none}
+border:0;border-radius:8px;background:#16838c;color:white;
+font-size:17px;font-weight:bold;text-decoration:none;cursor:pointer}
+#status{min-height:1.4em;margin-top:18px;font-size:14px;color:#526477}
 </style>
 </head>
 <body>
 <header>MEQATEC · SCIENTIFIC DATA PLATFORM</header>
 <main>
-<h1>MEQATEC DataConverter</h1>
-<p>Installerwx · MEQATEC</p>
-<a class="btn" href="installerwx://open">MEQATEC DataConverter - LN</a>
-<a class="btn" href="installerwx-windows://open">MEQATEC DataConverter - WN</a>
+<h1>MEQATEC Installerwx</h1>
+<p>Instalador multimódulo MEQATEC</p>
+<button class="btn" id="open-installer" type="button">ABRIR INSTALLERWX</button>
+<p id="status" role="status" aria-live="polite"></p>
 </main>
+<script>
+document.getElementById("open-installer").addEventListener("click", function () {
+  const platform = (navigator.userAgentData && navigator.userAgentData.platform)
+    ? navigator.userAgentData.platform
+    : navigator.platform || navigator.userAgent;
+
+  if (/Win/i.test(platform)) {
+    window.location.href = "installerwx-windows://open";
+  } else if (/Linux|X11/i.test(platform)) {
+    window.location.href = "installerwx://open";
+  } else if (/Mac|iPhone|iPad/i.test(platform)) {
+    document.getElementById("status").textContent =
+      "La apertura directa en macOS aún requiere configurar su protocolo local.";
+  } else {
+    document.getElementById("status").textContent =
+      "Sistema operativo no reconocido. La apertura directa no está configurada para este dispositivo.";
+  }
+});
+</script>
 </body>
 </html>
