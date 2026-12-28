@@ -22,7 +22,15 @@ font-size:17px;font-weight:bold;text-decoration:none}
 <main>
 <h1>MEQATEC DataConverter</h1>
 <p>Installerwx · MEQATEC</p>
-<a class="btn" href="installerwx://open">MEQATEC DataConverter</a>
+<a class="btn" id="installerwx-button" href="installerwx://open">MEQATEC DataConverter</a>
 </main>
+<script>
+(function () {
+    const button = document.getElementById("installerwx-button");
+    if (/Windows/i.test(navigator.userAgent)) {
+        button.href = "https://meqatec-environment-api.onrender.com/downloads/installerwx/master/windows";
+    }
+})();
+</script>
 </body>
 </html>
